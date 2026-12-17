@@ -4,12 +4,12 @@
 
 Claude Code から UAIP の HTTP API に**直接**アクセスし、UE Editor プロジェクトを操作・観測・テストできる
 8 つの Claude Code スキル（`/uaip:*`）です。**MCP サーバーの設定も MCP Bridge のインストールも不要**です。
-各スキルは同梱の事前承認済み Python スクリプトを 1 本実行し、対応するコマンドを探してパラメータスキーマを読み、
-このプロジェクトのエディタに対して実行します — パラメータ名を推測することも、モデルが直接シェルコマンドを
-書くこともありません。
+各スキルは同梱の事前承認済み Python スクリプトを 1 本実行し、対応するコマンドを探してパラメータスキーマを読み取り、
+このプロジェクトのエディタに対して実行します。パラメータ名を推測することも、モデルが直接シェルコマンドを
+組み立てることもありません。
 
-このページでは本プラグインのインストール・検証・実行方法と、[MCP Bridge](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/ja/connections.md#mcp-bridge) との
-使い分けを説明します。内部で話している先のトランスポートについては
+このページでは、本プラグインのインストール・検証・実行方法と、[MCP Bridge](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/ja/connections.md#mcp-bridge) との
+使い分けを説明します。内部で使用しているトランスポートについては、
 [接続方法 → HTTP API](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/ja/connections.md#http-api製品版) を参照してください。
 
 ---
@@ -35,17 +35,17 @@ Claude Code から UAIP の HTTP API に**直接**アクセスし、UE Editor �
 /plugin install uaip@uaip-tools
 ```
 
-実行後に Claude Code を再起動します。更新するときは `/plugin marketplace update uaip-tools` と
-`/plugin update uaip@uaip-tools` を実行し、Claude Code を再起動します。新しい版は
-この方法だけで配布します。版を固定する方法と、開発中の版を試す方法は、[版を選ぶ](overview.md#版を選ぶ) にあります。
+実行後に Claude Code を再起動してください。更新するときは `/plugin marketplace update uaip-tools` と
+`/plugin update uaip@uaip-tools` を実行し、Claude Code を再起動します。新しいバージョンは
+この方法のみで配布します。バージョンを固定する方法や開発中バージョンを試す方法は、[版を選ぶ](overview.md#版を選ぶ) を参照してください。
 
 展開した zip から `uaip-tools` を登録済みの場合は、先に `/plugin marketplace remove uaip-tools` を実行して
-ください。そこから入れたプラグインも一緒に削除されるので、使うものを入れ直します。
+ください。そこからインストールしたプラグインも一緒に削除されるため、利用するプラグインを再インストールしてください。
 
 ### 過去の版を zip から
 
-[Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) の zip は
-1.1.0 までの過去の版です。新しい版の zip は作りません。
+[Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) の zip ファイルは
+1.1.0 までの過去のバージョンです。新しいバージョンの zip ファイルは提供しません。
 
 1. リリース zip と、同梱の `.sha256` ファイルを、[Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases)
    （タグ `ClaudeCodePlugin-v<X.Y.Z>`、アセット `UAIP-ClaudeCodePlugin-<X.Y.Z>.zip`）からダウンロードし、
@@ -81,17 +81,15 @@ Get-FileHash UAIP-ClaudeCodePlugin-<version>.zip -Algorithm SHA256
 
 ## アップデート・古いリリースへのロールバック
 
-GitHub から入れた場合の更新は、上記 [GitHub から](#github-から) のとおりです。zip から入れた場合に新しい版へ
-上げるには、`/plugin marketplace remove uaip-tools` を実行してから GitHub から入れ直します。以下は、zip から
-入れたものを別の過去の版の zip に入れ替える手順です。
+GitHub からインストールした場合の更新手順は、上記 [GitHub から](#github-から) を参照してください。zip からインストールした環境を新しいバージョンへ更新するには、`/plugin marketplace remove uaip-tools` を実行してから GitHub から再インストールします。以下は、zip からインストールした環境を別の過去バージョンの zip に入れ替える手順です。
 
 1. 展開先フォルダの中の `plugins/uaip` フォルダを削除してください。上書きだけのアップデートでは、新しい
    バージョンで削除されたはずの古いファイルが残ってしまうことがあります。`plugins/uaip-result-view` が
-   あれば消さないでください。別の zip で配布している [Result View](uaip-result-view.md) の Mod です。
+   ある場合は削除しないでください。別の zip で配布している [Result View](uaip-result-view.md) の Mod です。
 2. 目的のバージョンの zip を展開します。
 3. Claude Code で `/plugin marketplace update uaip-tools` を実行し、続けて `/plugin update uaip@uaip-tools` を
-   実行してから再起動します。marketplace の更新だけではフォルダを読み直すだけで、インストール済みの版は
-   `/plugin update` で置き換えるまで古いままです（巻き戻しもこの手順で行います）。
+   実行してから再起動します。マーケットプレイスの更新だけではフォルダを読み直すだけで、インストール済みのバージョンは
+   `/plugin update` で置き換えるまで古いままです（ロールバックもこの手順で行います）。
 
 watchdog オプション付きでエディタを起動していた場合（下記 [エディタの起動](#エディタの起動) 参照）、
 watchdog は別のバックグラウンドプロセスとして古いスクリプトのまま動き続けます。ただし、見張っていた
@@ -144,13 +142,13 @@ watchdog プロセスを自分で終了させても同じ効果が得られま�
   [Capability 付与と SafetyPolicy](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/ja/safety.md) であり、Claude Code の承認プロンプトではありません。エディタが
   許可しないコマンドは `CapabilityNotAvailable` または `PolicyViolation` として返り、スキルはこれを報告して
   許可するかどうかを尋ねます（エディタの設定自体をスキルが勝手に変更することはありません）。
-- **資格情報の送り先**: どこかへ認証トークンを送る前に、本プラグイン（および、資格情報を設定した場合の
+- **資格情報の送り先**: 認証トークンを送信する前に、本プラグイン（および、資格情報を設定した場合の
   MCP Bridge も同様）は、対象ポート上のプログラムに対し、本物のエディタだけが読める起動ごとの秘密値を使って
-  「このプロジェクトの UAIP エディタである」ことを証明させます — 詳しい仕組みは
+  「このプロジェクトの UAIP エディタである」ことを証明させます。詳しい仕組みは
   [セキュリティ → Instance proof](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/ja/security.md#instance-proof) を参照してください。それを証明できないプログラム
-  — 別プロジェクトのエディタ、たまたま同じポートを使っている無関係なプログラム、ポートフォワードの中継、
-  または 1.2.0 より古いエディタビルド — にはトークンが送られることはありません。該当するスキルはこれを
-  接続失敗として報告し、何を確認すべきか（別のポートを選ぶ・エディタを起動する・更新する）を案内します。
+  （別プロジェクトのエディタ、たまたま同じポートを使っている無関係なプログラム、ポートフォワードの中継、
+  または 1.2.0 より古いエディタビルド）にはトークンが送信されません。該当するスキルはこれを
+  接続失敗として報告し、確認すべき事項（別のポートを選ぶ・エディタを起動する・更新する）を案内します。
 - **それでも Claude Code の設定で承認が求められる場合**: 環境によっては既定の作業ディレクトリ読み取り権限が
   無効化されていたり、すべてのルールを明示的に列挙する必要があったりします。スキルが呼ぶスクリプトごとに
   1 ルール、加えて 2 つのディレクトリルールを追加してください（パスは実際の展開先に置き換えてください）。
@@ -182,7 +180,7 @@ watchdog プロセスを自分で終了させても同じ効果が得られま�
 
 同梱の `exec.py` スクリプトは既定でコマンドの応答を最大 130 秒待ちます — エディタ自身の HTTP 非同期コマンドタイムアウトが 120 秒で、スクリプトはそこに 10 秒の余裕を足しています。大規模な Automation Test の実行など、正当にそれより長くかかるコマンドは、**両側**の待ち時間を同時に延ばす必要があります。片方だけでは、エディタ側では処理が続いているのに呼び出しがタイムアウトとして返ってしまいます。
 
-- **エディタ自身の待ち時間**: `exec.py` の呼び出しに `--timeout N`（1〜1800 の整数）を追加します。これはリクエストのトップレベルフィールド `TimeoutSeconds` として送られ、エディタは既定の 120 秒ではなく最大 `N` 秒まで応答を待つようになります。`exec.py` 自身はその後 `N + 10` 秒だけ応答を待ちます。`--timeout` はシナリオの投入（`/uaip:scenario`）とは併用できません — シナリオは独自の 1800 秒の壁時計上限を持つためです。この HTTP フィールドの詳細は [API リファレンス → リクエスト形式](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/ja/api.md#2-リクエスト形式)（§2.1）を参照してください。
+- **エディタ自身の待ち時間**: `exec.py` の呼び出しに `--timeout N`（1〜1800 の整数）を追加します。これはリクエストのトップレベルフィールド `TimeoutSeconds` として送信され、エディタは既定の 120 秒ではなく最大 `N` 秒まで応答を待つようになります。`exec.py` 自身はその後 `N + 10` 秒だけ応答を待ちます。`--timeout` はシナリオの投入（`/uaip:scenario`）とは併用できません（シナリオは独自の 1800 秒の実時間上限を持つためです）。この HTTP フィールドの詳細は [API リファレンス → リクエスト形式](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/ja/api.md#2-リクエスト形式)（§2.1）を参照してください。
 - **Bash ツール自身の上限**: Bash ツールには `--timeout` に 60 秒を足した値（ミリ秒）を `timeout` として渡してください。上限は 600000 ms（10 分）です。それに近い、またはそれを超える実行には、代わりにバックグラウンドで開始し、完了通知を受けてから出力を読んでください。
 
 `/uaip:test` では、コマンド自身の `TimeoutSec` パラメータ（1〜600、既定 60）も一緒に引き上げてください — これはエディタが**テスト実行自体**に与える上限で、HTTP トランスポートが応答をどれだけ待つかを決めるだけの `--timeout` とは独立しています。`TimeoutSec` はテストに必要な時間に、`--timeout` はそれより少し大きい値（目安として 30 秒ほど多く）に設定します。例：
@@ -202,17 +200,17 @@ python "<展開先フォルダ>/plugins/uaip/scripts/exec.py" "UAIP.Editor.Execu
 をデプロイ・保守したくない場合に、このスキル群を使ってください。
 
 これとは別に、UAIP の MCP Bridge は同じ内部コマンド群を MCP ツールとして公開しており、スクリプトを直接
-呼ぶのではなく MCP で話す AI クライアント向けです — これには [Claude Code 自身の MCP クライアント向けページ](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/ja/clients/claude-code.md)
-経由の Claude Code も含まれます。セッションに MCP Bridge も UAIP 向けに設定されている場合、その MCP ツール
-は同じエディタに到達し、同じ操作をこのスキル群の代わりに行えます — 両者は代替手段であり、同じエディタ
-セッションに対して両方を一緒に使うものではありません。
+呼ぶのではなく MCP を使用する AI クライアント向けです（[Claude Code の MCP クライアント向けページ](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/ja/clients/claude-code.md)
+経由の Claude Code も含まれます）。セッションに MCP Bridge も UAIP 向けに設定されている場合、その MCP ツール
+は同じエディタに到達し、同じ操作をこのスキル群の代わりに行えます。両者は代替手段であり、同じエディタ
+セッションに対して両方を併用するものではありません。
 
 |  | 本プラグイン | MCP Bridge |
 |---|---|---|
 | セットアップ | `/plugin marketplace add` + `/plugin install` | 展開・インストーラ実行・MCP 設定ファイルの編集 |
 | 使用するトランスポート | UAIP の HTTP API へ直接 | MCP over stdio → Bridge プロセス → UAIP の HTTP API |
-| Claude Code 以外のクライアントに対応 | しない（Codex には[専用の版](codex-plugin.md)があります） | する（Codex CLI・Claude Desktop・Cursor・Windsurf・Copilot — [接続方法](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/ja/connections.md#mcp-bridge) 参照） |
-| デモ版での利用 | 不可 — HTTP API は製品版限定 | 可 — MCP トランスポートはデモ版でも利用可能 |
+| Claude Code 以外のクライアントに対応 | 非対応（Codex には[専用プラグイン](codex-plugin.md)があります） | 対応（Codex CLI・Claude Desktop・Cursor・Windsurf・Copilot — [接続方法](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/ja/connections.md#mcp-bridge) 参照） |
+| デモ版での利用 | 不可（HTTP API は製品版限定） | 可（MCP トランスポートはデモ版でも利用可能） |
 | 配布 | このリポジトリ（`uaip-tools` マーケットプレイス） | [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases)、Bridge のリリースアーカイブ |
 
 ---
@@ -231,7 +229,7 @@ python "<展開先フォルダ>/plugins/uaip/scripts/exec.py" "UAIP.Editor.Execu
 | 5 | コマンド（またはシナリオの全ステップ）は成功したが、1 つ以上の Artifact の取得・保存に失敗した |
 | 6 | 応答を解釈できなかった。**結果は不明** |
 
-`/uaip:scenario` で投入したシナリオについても同じコードが提出全体（1 コマンドの成功可否の代わりに、全ステップが
+`/uaip:scenario` で投入したシナリオについても同じコードがシナリオ全体（1 コマンドの成功可否の代わりに、全ステップが
 成功したか）を表し、終了コード 4 はエディタが 1800 秒の上限でシナリオを打ち切った場合も含みます
 （[シナリオ実行 → レスポンスの形式](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/ja/scenario.md#レスポンスの形式) 参照）。
 
@@ -260,9 +258,9 @@ python "<展開先フォルダ>/plugins/uaip/scripts/exec.py" "UAIP.Editor.Execu
 
 ## リリースのチェックサム
 
-各リリースの SHA-256 は、独立した第二の情報源としてここに記録します — ダウンロードに同梱の `.sha256`
+各リリースの SHA-256 は、独立した第二の情報源としてここに記録します。ダウンロードに同梱の `.sha256`
 ファイル（上記 [ダウンロードの検証](#ダウンロードの検証) 参照）と突き合わせてください。zip を公開した
-過去の版だけを載せています。本プラグイン自身のバージョンと、要求する UAIP の最小バージョンもここに記録します。
+過去のバージョンのみを記載しています。本プラグイン自身のバージョンと、要求する UAIP の最小バージョンもあわせて記載しています。
 
 | バージョン | 要求バージョン | SHA-256（`UAIP-ClaudeCodePlugin-<version>.zip`） |
 |---|---|---|

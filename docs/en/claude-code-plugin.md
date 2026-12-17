@@ -3,13 +3,13 @@
 # Claude Code Plugin
 
 Eight Claude Code skills (`/uaip:*`) that let Claude Code drive, observe, and test a UE Editor
-project through UAIP's HTTP API directly — **no MCP server configured, no MCP Bridge install**.
-Each skill runs one bundled, pre-approved Python script that finds the right command, reads its
-parameter schema, and executes it against this project's editor: never a guess at parameter names,
-and never a shell command typed by the model.
+project directly through UAIP's HTTP API — **no MCP server configuration or MCP Bridge installation required**.
+Each skill runs a single bundled, pre-approved Python script that locates the right command, reads its
+parameter schema, and executes it against this project's editor — without guessing parameter names
+or having the model compose raw shell commands.
 
-This page covers installing, verifying, and running the plugin, and how it compares to the
-[MCP Bridge](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/connections.md#mcp-bridge). For the transport it talks to underneath, see
+This page covers installing, verifying, and using the plugin, as well as how it compares to the
+[MCP Bridge](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/connections.md#mcp-bridge). For the underlying transport, see
 [Connection Methods → HTTP API](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/connections.md#http-api-pro).
 
 ---
@@ -37,16 +37,16 @@ This page covers installing, verifying, and running the plugin, and how it compa
 
 Then restart Claude Code. To update, run `/plugin marketplace update uaip-tools` and
 `/plugin update uaip@uaip-tools`, then restart Claude Code. New versions are
-published only this way. To stay on one version or try the one in development, see [Choosing a version](../../README.md#choosing-a-version).
+published exclusively through GitHub. To pin a specific version or try the development branch, see [Choosing a version](../../README.md#choosing-a-version).
 
-If `uaip-tools` is already registered from an extracted zip, run
-`/plugin marketplace remove uaip-tools` first. That also uninstalls the plugins that came from it, so
-install each one you use again.
+If `uaip-tools` is already registered from an extracted zip archive, run
+`/plugin marketplace remove uaip-tools` first. That also uninstalls any plugins installed from it, so
+reinstall each plugin you use afterward.
 
 ### A past version, from a zip
 
-The zips on the [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) page
-are past versions, up to 1.1.0. New versions do not get a zip.
+The zip archives on the [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) page
+are past versions, up to 1.1.0. New versions are not distributed as zip archives.
 
 1. Download the release zip together with its `.sha256` file from the
    [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) (tag `ClaudeCodePlugin-v<X.Y.Z>`, asset
@@ -190,12 +190,12 @@ below.
 
 ## Running a command that takes a long time
 
-By default, the bundled `exec.py` script waits up to 130 seconds for a command's answer — the editor's own HTTP async command timeout is 120 seconds, and the script adds 10 seconds of margin. A command that legitimately runs longer than that — a large Automation Test run is the common case — needs a larger wait raised on **both** ends at once, or the call comes back as a timeout while the editor keeps working on it:
+By default, the bundled `exec.py` script waits up to 130 seconds for a command's response — the editor's own HTTP async command timeout is 120 seconds, and the script adds 10 seconds of margin. A command that legitimately runs longer than that (a large Automation Test run is the most common case) needs a longer timeout configured on **both** sides at once; otherwise the call times out while the editor continues running:
 
-- **The editor's own wait**: add `--timeout N` (an integer from 1 to 1800) to the `exec.py` call. This sets the request's top-level `TimeoutSeconds` field, so the editor waits up to `N` seconds before giving up on an answer, instead of the 120-second default; `exec.py` itself then waits `N + 10` seconds for the response. `--timeout` cannot be combined with a scenario submission (`/uaip:scenario`), which has its own 1800-second wall-clock limit instead — see [API Reference → Request format](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/api.md#2-request-format) (§2.1) for the underlying HTTP field.
-- **The Bash tool's own limit**: give the Bash tool a `timeout` of `--timeout` plus 60 seconds, in milliseconds. Its ceiling is 600000 ms (10 minutes); for a run that can take close to that or more, start the command in the background instead and read its output once it finishes.
+- **The editor's own wait**: add `--timeout N` (an integer from 1 to 1800) to the `exec.py` call. This sets the request's top-level `TimeoutSeconds` field so the editor waits up to `N` seconds before timing out, instead of the 120-second default; `exec.py` then waits `N + 10` seconds for the response. `--timeout` cannot be combined with a scenario submission (`/uaip:scenario`), which has its own 1800-second wall-clock limit — see [API Reference → Request format](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/api.md#2-request-format) (§2.1) for the underlying HTTP field.
+- **The Bash tool's own limit**: give the Bash tool a `timeout` of `--timeout` plus 60 seconds, in milliseconds. Its ceiling is 600000 ms (10 minutes); for runs approaching or exceeding that limit, start the command in the background instead and read its output once it finishes.
 
-For `/uaip:test`, also raise the command's own `TimeoutSec` parameter (1–600, default 60) — the limit the editor gives the *test run itself*, independent of `--timeout`, which only governs how long the HTTP transport waits for the answer. Set `TimeoutSec` to how long the tests need and `--timeout` to somewhat more than that (about 30 seconds more), for example:
+For `/uaip:test`, also raise the command's own `TimeoutSec` parameter (1–600, default 60) — the limit the editor gives the *test run itself*, independent of `--timeout`, which only governs how long the HTTP transport waits for a response. Set `TimeoutSec` to how long the tests need and `--timeout` slightly higher (about 30 seconds more), for example:
 
 ```bash
 python "<extracted-folder>/plugins/uaip/scripts/exec.py" "UAIP.Editor.Execution.RunAutomationTest" '{"TestName": "UAIP.Core.", "TimeoutSec": 300}' --timeout 330
@@ -278,8 +278,8 @@ covers the editor stopping a scenario at its 1800-second limit (see
 
 Each release's SHA-256 is recorded here as a second, independent source — compare it against the
 `.sha256` file that ships with the download (see [Verifying the download](#verifying-the-download)
-above). Only past versions that have a zip are listed; the plugin's own version and the minimum UAIP version it
-requires are also recorded here.
+above). Only past versions distributed as zip archives are listed; each entry also records the
+plugin version and the minimum UAIP version it requires.
 
 | Version | Requires | SHA-256 (`UAIP-ClaudeCodePlugin-<version>.zip`) |
 |---|---|---|

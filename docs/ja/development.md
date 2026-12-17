@@ -4,55 +4,55 @@
 
 ## `uaip` プラグインの合成
 
-`uaip` の Claude Code 版と Codex 版は、1 つの原本から作ります。編集するのは原本だけで、合成した結果のフォルダは直接編集しません。
+`uaip` の Claude Code 版と Codex 版は、共通のソースから生成します。編集するのはソースファイルのみとし、生成先のフォルダは直接編集しないでください。
 
 | パス | 内容 |
 |---|---|
-| `src/uaip/skills/`・`src/uaip/scripts/` | 両方で共通の部分 |
-| `harnesses/claude/uaip/`・`harnesses/codex/uaip/` | 違う部分（マニフェスト・README・`snippets.md`） |
-| `plugins/uaip/`・`codex/uaip/` | 合成した結果。どちらのアプリもリポジトリからインストールできるよう、コミットする |
+| `src/uaip/skills/`、`src/uaip/scripts/` | 両バージョンで共通のファイル |
+| `harnesses/claude/uaip/`、`harnesses/codex/uaip/` | アプリ固有のファイル（マニフェスト・README・`snippets.md`） |
+| `plugins/uaip/`、`codex/uaip/` | 生成された出力。どちらのアプリもリポジトリから直接インストールできるようコミットする |
 
 ```
-python tools/build.py           # 合成する
-python tools/build.py --check   # 合成した結果が古ければ失敗する
+python tools/build.py           # 生成する
+python tools/build.py --check   # 生成物が古ければ失敗する
 python -m pytest tests          # pytest が必要
 ```
 
-`plugins/uaip-result-view/hooks/helpers/summary.ts` から `paseo/shared/vendored/summary.ts` への複製も同時に行います。編集するのは前者です。
+ビルド時には `plugins/uaip-result-view/hooks/helpers/summary.ts` から `paseo/shared/vendored/summary.ts` へのコピーも同時に行います。編集する場合は前者を変更してください。
 
 ## 原本の書き方
 
-| `src/uaip/skills/*.md` での書き方 | 置き換わる内容 |
+| `src/uaip/skills/*.md` での記法 | 展開後の内容 |
 |---|---|
-| `{{name}}` | そのアプリの `snippets.md` の `## name` の節。snippet の中でも同じ書き方を使える |
-| `{{call:exec}}` | スキルから別のスキルを呼ぶときの書き方 |
-| `{{arguments}}` | スキルに渡された利用者の文 |
-| `/uaip:exec` | 人がスキルを指定するときの書き方。スクリプトの中でも置き換わる |
-| `uaip-command` と付けたコードブロック | 1 行に 1 コマンドを `<script>.py <引数>` の形で書く |
+| `{{name}}` | 対象アプリの `snippets.md` 内の `## name` セクション（スニペット内でも同じ記法を使用可能） |
+| `{{call:exec}}` | スキルから別のスキルを呼び出す記法 |
+| `{{arguments}}` | スキルに渡されたユーザー入力 |
+| `/uaip:exec` | ユーザーがスキルを指定するときの記法（スクリプト内でも置換される） |
+| `uaip-command` 指定のコードブロック | 1 行 1 コマンドを `<script>.py <引数>` の形式で記述する |
 
-frontmatter は Claude Code 用に書きます。Codex 版には `description` だけを残し、`name` を足します。
+frontmatter は Claude Code 用に記述します。Codex 版の生成時には `description` のみを残し、`name` を追加します。
 
-Codex 版では、`uaip-command` の JSON の引数をリクエストファイルに置き換えます。Windows PowerShell 5.1 がコマンド行の JSON から引用符を落とすためです。また、各コマンドの最後に `exit $LASTEXITCODE` を付けます。付けないと、PowerShell がどの失敗も終了コード 1 にしてしまうためです。
+Codex 版では、`uaip-command` ブロック内の JSON 引数をリクエストファイルに置き換えます。これは、Windows PowerShell 5.1 がコマンドライン上の JSON 引数から二重引用符を取り除いてしまうためです。また、各コマンドの末尾に `exit $LASTEXITCODE` を付与します（付与しないと、PowerShell がすべての失敗終了コードを 1 に変換してしまうためです）。
 
-2 つの `plugin.json` のバージョンはそろえます。
+2 つの `plugin.json` のバージョン番号は常に一致させてください。
 
 ## Paseo
 
-`paseo/` で `npm ci`・`npm run typecheck`・`npm test` を実行します。
+`paseo/` ディレクトリで `npm ci`、`npm run typecheck`、`npm test` を実行します。
 
 ## ブランチと版の公開
 
-| ブランチ | 内容 |
+| ブランチ | 役割 |
 |---|---|
-| `main` | 安定版。指定なしで導入した人に届くので、版を公開するときだけ変えます |
-| `next` | 開発中の版。変更はここにコミットします |
+| `main` | 安定版ブランチ。ブランチ指定なしでインストールしたユーザーに配信されるため、新バージョンの公開時のみ更新します |
+| `next` | 開発ブランチ。通常の変更はここにコミットします |
 
-版を公開する手順:
+新バージョンを公開する手順は以下のとおりです。
 
-1. `next` で、変えたプラグインの版の番号を上げます。Claude Code と Codex は `plugin.json`、Paseo は `paseo/package.json` です。番号を上げないと、導入済みの人に更新が届きません。
-2. `docs/en/changelog.md` と `docs/ja/changelog.md` に変更点を書きます。
-3. `python tools/build.py` を実行し、テストを通して `next` を push し、CI の成功を確かめます。
-4. `main` を `next` まで早送り（fast-forward）して push します。
-5. 版が変わったプラグインごとに、そのコミットへタグ（`ClaudeCodePlugin-v<版>`・`CodexPlugin-v<版>`・`ResultView-v<版>`・`PaseoPlugin-v<版>`）を付け、Release に変更点を書きます。zip は作りません。
+1. `next` ブランチで、変更したプラグインのバージョン番号を上げます（Claude Code・Codex は `plugin.json`、Paseo は `paseo/package.json`）。バージョンを上げないと、既存環境に更新が適用されません。
+2. `docs/en/changelog.md` と `docs/ja/changelog.md` に変更内容を記載します。
+3. `python tools/build.py` を実行してテストを通し、`next` を push して CI の成功を確認します。
+4. `main` を `next` に早送り（fast-forward）して push します。
+5. バージョンを更新したプラグインごとに、そのコミットへタグ（`ClaudeCodePlugin-v<version>`、`CodexPlugin-v<version>`、`ResultView-v<version>`、`PaseoPlugin-v<version>`）を付け、GitHub Release に変更内容を記載します。zip ファイルは作成しません。
 
-公開したタグは動かしません。利用者が版の固定に使うためです。
+公開済みのタグは移動しないでください。ユーザーがバージョンの固定に使用するためです。

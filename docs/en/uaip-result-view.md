@@ -2,14 +2,15 @@
 
 # Result View — Claude Code Mod (`uaip-result-view`)
 
-A Claude Code Mod that redraws the transcript rows of UAIP MCP tool calls. By default, Claude Code
-shows only the first characters of the response JSON for each call, so a person following the
-session cannot tell which command ran or how it ended. This Mod draws a summary instead.
-**Only the drawing changes: the result the model reads is left exactly as the bridge returned it.**
+A Claude Code Mod that renders the transcript rows of UAIP MCP tool calls as readable summaries.
+By default, Claude Code shows only the first few characters of the response JSON for each call, making
+it hard for anyone following the session to tell which command ran or how it ended. This Mod displays
+a structured summary instead.
+**Only the display changes: the result the model reads is left exactly as the bridge returned it.**
 
-It is for sessions that reach UAIP through the [MCP Bridge](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/connections.md#mcp-bridge) in Claude
-Code. It does not need, and is not part of, the [Claude Code Plugin](claude-code-plugin.md)
-(the `/uaip:*` skills that use the HTTP API); the two only share a marketplace.
+It is intended for sessions that connect to UAIP through the [MCP Bridge](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/connections.md#mcp-bridge) in Claude
+Code. It does not require, and is not part of, the [Claude Code Plugin](claude-code-plugin.md)
+(the `/uaip:*` skills that use the HTTP API); the two simply share a marketplace.
 
 ---
 
@@ -35,20 +36,20 @@ UAIP ▸ Execute  UAIP.Editor.Observation.CaptureActiveWindowImage
 - The call line shows the command (or scenario) name and its arguments as `Key=Value`.
 - When a result cannot be read, its first line of text is shown as is.
 
-In the VS Code extension and the desktop app, the summary is drawn in the call's own row. In the
-terminal, the call row is one line and the summary is drawn in the result row below it.
+In the VS Code extension and the desktop app, the summary is rendered in the call's own row. In the
+terminal, the call row is a single line and the summary is rendered in the result row below it.
 
 ---
 
 ## Requirements
 
 - **Claude Code with Mod support.** The Mod API is marked **EARLY ACCESS** by Claude Code and may
-  change between Claude Code releases; this is why the Mod is versioned `0.x`. If UAIP rows go back
-  to raw JSON after a Claude Code update, start Claude Code with `claude --debug` and look for the
-  `ui.render (ToolUse)` lines in the log: they say why the drawing was rejected.
-- **The UAIP MCP Bridge**, registered in Claude Code by its installer. The Mod recognises a server
-  named `uaip`, or a name that starts with `uaip-` or `uaip_`, in any letter case (such as
-  `UAIP_MyProject`); calls to a server named any other way are drawn as usual. See
+  change between Claude Code releases; this is why the Mod is versioned `0.x`. If UAIP rows revert
+  to raw JSON after a Claude Code update, start Claude Code with `claude --debug` and look for
+  `ui.render (ToolUse)` lines in the log to see why rendering was rejected.
+- **The UAIP MCP Bridge**, registered in Claude Code by its installer. The Mod recognizes a server
+  named `uaip`, or any name starting with `uaip-` or `uaip_` in any letter case (such as
+  `UAIP_MyProject`); calls to servers named otherwise are rendered normally. See
   [Claude Code](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/clients/claude-code.md) for the bridge setup.
 
 ---
@@ -64,16 +65,16 @@ terminal, the call row is one line and the summary is drawn in the result row be
 
 Then restart Claude Code. To update, run `/plugin marketplace update uaip-tools` and
 `/plugin update uaip-result-view@uaip-tools`, then restart Claude Code. New versions are
-published only this way. To stay on one version or try the one in development, see [Choosing a version](../../README.md#choosing-a-version).
+published exclusively through GitHub. To pin a specific version or try the development branch, see [Choosing a version](../../README.md#choosing-a-version).
 
-If `uaip-tools` is already registered from an extracted zip, run
-`/plugin marketplace remove uaip-tools` first. That also uninstalls the plugins that came from it, so
-install each one you use again.
+If `uaip-tools` is already registered from an extracted zip archive, run
+`/plugin marketplace remove uaip-tools` first. That also uninstalls any plugins installed from it, so
+reinstall each plugin you use afterward.
 
 ### A past version, from a zip
 
-The zips on the [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) page
-are past versions, up to 0.1.1. New versions do not get a zip.
+The zip archives on the [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) page
+are past versions, up to 0.1.1. New versions are not distributed as zip archives.
 
 The Mod ships in its own zip but belongs to the same `uaip-tools` marketplace as the
 [Claude Code Plugin](claude-code-plugin.md). Both zips extract into the same

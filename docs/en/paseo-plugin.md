@@ -2,18 +2,18 @@
 
 # Paseo Plugin (`uaip`)
 
-A [Paseo](https://paseo.sh) plugin that redraws the timeline rows of UAIP MCP tool calls. By default, Paseo shows the tool name and the raw JSON for each call, and an image the editor captured can only be seen by opening a folder on the PC. This plugin draws a summary of which command ran and how it ended, and shows captured images as thumbnails in place, on the desktop and on a phone alike.
-**Only the drawing changes: the result the agent reads is left exactly as the bridge returned it.**
+A [Paseo](https://paseo.sh) plugin that renders the timeline rows of UAIP MCP tool calls as readable summaries. By default, Paseo displays the tool name and raw JSON for each call, and images captured by the editor can only be viewed by opening a folder on the PC. This plugin renders a summary of which command ran and how it ended, and displays captured images inline as thumbnails on both desktop and mobile.
+**Only the display changes: the result the agent reads is left exactly as the bridge returned it.**
 
-It is for Claude Code agents that run in Paseo and reach UAIP through the [MCP Bridge](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/connections.md#mcp-bridge). It is the Paseo counterpart of the [Result View](uaip-result-view.md) Mod for Claude Code and shares its summary rules. The two are separate packages; install whichever matches the app you watch the session in.
+It is intended for Claude Code agents running in Paseo that connect to UAIP through the [MCP Bridge](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/connections.md#mcp-bridge). It is the Paseo counterpart of the [Result View](uaip-result-view.md) Mod for Claude Code and shares the same summary rules. The two are separate packages; install whichever matches the app you use to monitor the session.
 
 ---
 
 ## Requirements
 
-- **Paseo 0.18.1 or later.** Paseo refuses an older version when you install.
-- **UAIP 1.2.0 or later** in the Unreal project. An older UAIP does not name the session in an image's response, so the images of its rows cannot be looked up (the summary still works).
-- The agent's working folder has to be the Unreal project (or a folder inside it). See [When an image cannot be found](#when-an-image-cannot-be-found).
+- **Paseo 0.18.1 or later.** Paseo rejects installation on older versions.
+- **UAIP 1.2.0 or later** in the Unreal project. Older UAIP versions do not include the session ID in image responses, so images for those rows cannot be resolved (the summary still works).
+- The agent's working folder must be the Unreal project root (or a subfolder inside it). See [When an image cannot be found](#when-an-image-cannot-be-found).
 
 Verified environments: the Paseo desktop app and Android. iOS has not been verified.
 
@@ -21,19 +21,19 @@ Verified environments: the Paseo desktop app and Android. iOS has not been verif
 
 ## Install
 
-Install it from this repository. Nothing else has to be downloaded, and Paseo does not need to be stopped:
+Install directly from this repository. No separate download is required, and Paseo does not need to be stopped:
 
 ```
 paseo plugin install git:Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins:paseo --id uaip
 ```
 
-The `:paseo` at the end is the folder of the plugin in the repository. If a plugin with the id `uaip` is already installed from another place, remove it first with `paseo plugin remove uaip`. Paseo plugins run with your permissions and without a sandbox, so check the source before you install one.
+The trailing `:paseo` specifies the plugin subfolder within the repository. If a plugin with the ID `uaip` is already installed from another source, remove it first with `paseo plugin remove uaip`. Paseo plugins run with your user permissions and without a sandbox, so review the source before installing.
 
-From then on, UAIP rows are drawn as summaries.
+From then on, UAIP rows are rendered as summaries.
 
-If `paseo` is not found, the desktop app carries it at `%LOCALAPPDATA%\Programs\Paseo\resources\bin\paseo.cmd`.
+If `paseo` is not on your `PATH`, the desktop app bundles it at `%LOCALAPPDATA%\Programs\Paseo\resources\bin\paseo.cmd`.
 
-To stay on one version or try the one in development, see [Choosing a version](../../README.md#choosing-a-version).
+To pin a specific version or try the development branch, see [Choosing a version](../../README.md#choosing-a-version).
 
 ## Update
 
@@ -41,7 +41,7 @@ To stay on one version or try the one in development, see [Choosing a version](.
 paseo plugin update uaip
 ```
 
-Paseo shows the new version and asks before applying it.
+Paseo displays the new version and asks for confirmation before applying it.
 
 ## Remove
 
@@ -53,47 +53,47 @@ paseo plugin remove uaip
 
 ## What it shows
 
-Once a call has completed or failed, its row becomes a summary: `✓ Success` (or a red `✗ <ErrorCode>: <ErrorMessage>`), the `📎` lines of its artifacts, and a `▸ Details` section that opens the main fields of the result. Images appear as thumbnails (up to 4 per row; the rest are counted as `+N`). Tapping a thumbnail opens an enlarged view in Paseo's standard modal; whether it appears as a bottom sheet or a centered dialog is up to the host, and the plugin cannot choose. The enlarged image is a reduced copy of at most 2048 px on the long side; open the file on the PC for the original. Rows that are still running or were interrupted, and rows whose shape the plugin does not recognize, stay as Paseo's standard rows.
+Once a call completes or fails, its row becomes a summary: `✓ Success` (or a red `✗ <ErrorCode>: <ErrorMessage>`), `📎` lines for its artifacts, and a `▸ Details` section that expands the main fields of the result. Images appear as thumbnails (up to 4 per row; remaining images are shown as `+N`). Tapping a thumbnail opens an enlarged view in Paseo's standard modal; whether it appears as a bottom sheet or a centered dialog is controlled by the host app and cannot be chosen by the plugin. The enlarged image is a downscaled copy of at most 2048 px on the long side; open the file on the PC for the full-resolution original. Rows that are still running or were interrupted, as well as rows whose format the plugin does not recognize, keep Paseo's standard display.
 
-Codex agents are not covered: their rows stay standard.
+Codex agents are not supported; their rows remain standard.
 
 ---
 
 ## When an image cannot be found
 
-The summary and Details are always readable. In the place of the thumbnail the plugin shows one line:
+The summary and Details remain readable. In place of the thumbnail, the plugin displays a one-line message:
 
 | Situation | What you see |
 |---|---|
 | The artifact was removed by UAIP's artifact cleanup | `Image not found. It may have been removed by artifact cleanup, or saved where this plugin does not look.` |
-| The location of the project's `Saved/UAIP` folder was changed with `AllowedArtifactDirectory` | The line above, or `No Unreal project with a Saved/UAIP folder was found above the agent's working folder.` This version cannot look in a changed location. |
-| The agent works in a **git worktree** | The editor writes images in the main checkout, not in the worktree, so the plugin does not find them. Use an agent whose working folder is the project folder. |
+| The project's `Saved/UAIP` location was customized with `AllowedArtifactDirectory` | The message above, or `No Unreal project with a Saved/UAIP folder was found above the agent's working folder.` This version cannot search custom locations. |
+| The agent runs in a **git worktree** | The editor writes images to the main checkout rather than the worktree, so the plugin cannot find them. Use an agent whose working folder is the main project folder. |
 | The agent's working folder is **above the project**, or nine or more levels below it | `No Unreal project with a Saved/UAIP folder was found above the agent's working folder.` |
-| `Saved`, the UAIP folder, a session or kind folder, or the image file is a **link** | `The artifact folder or file is a link; it is not followed.` The plugin never reads through links. Open the image on the PC. |
-| The agent was deleted | The row's images do not load, and `[Retry]` does not help. |
-| The response has no `SessionId` (a tool the bridge answers itself, or an old UAIP) | `This response does not name a UAIP session, so its images cannot be looked up.` Use UAIP 1.2.0 or later. |
+| `Saved`, the UAIP folder, a session or type folder, or the image file is a **link** | `The artifact folder or file is a link; it is not followed.` The plugin never follows links. Open the image on the PC. |
+| The agent was deleted | The row's images fail to load, and `[Retry]` does not resolve it. |
+| The response has no `SessionId` (a tool answered directly by the bridge, or an older UAIP) | `This response does not name a UAIP session, so its images cannot be looked up.` Upgrade to UAIP 1.2.0 or later. |
 
-Other one-line reasons (more than one file with the same id, not stored as an image, too large, unsupported format, damaged file, too many artifacts) never change on a retry, so no button is shown. Temporary failures (a weak connection, a file in use, a busy PC) show `[Retry]`. In every case the `📎` line of the summary carries the path, so you can open the file on the PC.
+Other one-line errors (multiple files matching the same ID, file not stored as an image, file too large, unsupported format, damaged file, or too many artifacts) are permanent, so no retry button is shown. Temporary failures (a weak connection, a file in use, or a busy PC) show `[Retry]`. In all cases, the `📎` line in the summary includes the file path so you can open it directly on the PC.
 
 ---
 
 ## A removed image can still be shown for a while
 
-The plugin keeps the reduced copies it has made in memory and does not watch for files being deleted. After you delete an artifact, its thumbnail can keep appearing until the app is reopened and the Paseo daemon forgets it (it restarts, or newer images push it out).
+The plugin caches the downscaled copies it creates in memory and does not watch for file deletions. After you delete an artifact, its thumbnail may continue to appear until you reopen the app and the Paseo daemon evicts it from memory (by restarting or caching newer images).
 
-If something must disappear at once, for example because it showed something it should not have, run `paseo plugin reload uaip` or restart the Paseo daemon, and then reopen the app.
+If an image must disappear immediately — for example, because it captured sensitive content — run `paseo plugin reload uaip` or restart the Paseo daemon, and then reopen the app.
 
 ---
 
 ## Trust
 
-A device paired with your Paseo daemon can read the images of any agent on that daemon, by agent id, not only the agents it is watching. The images of UAIP can contain whatever was on the editor's screen. Pair only devices you trust.
+Any device paired with your Paseo daemon can read the images of any agent on that daemon by agent ID, not just the agents it is currently viewing. UAIP images may contain anything that was visible on the editor's screen. Pair only devices you trust.
 
 ---
 
 ## Relationship to the Result View Mod
 
-[Result View](uaip-result-view.md) does the same job inside Claude Code (VS Code extension, desktop app, terminal). The two share the summary rules, so a row reads the same in either place, but they are separate packages with their own versions. Installing one does not install the other.
+[Result View](uaip-result-view.md) performs the same role inside Claude Code (VS Code extension, desktop app, and terminal). Both share the same summary rules so rows appear consistently in either app, but they are separate packages with independent versions. Installing one does not install the other.
 
 ---
 

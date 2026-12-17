@@ -2,9 +2,9 @@
 
 # Codex Plugin
 
-Eight Codex skills (`$uaip:*`) that let Codex drive, observe, and test a UE Editor project through UAIP's HTTP API directly, with no MCP server configured. They are the Codex version of the [Claude Code Plugin](claude-code-plugin.md): both are composed from the same source and run the same Python scripts.
+Eight Codex skills (`$uaip:*`) that let Codex drive, observe, and test a UE Editor project directly through UAIP's HTTP API, with no MCP server configuration required. This is the Codex version of the [Claude Code Plugin](claude-code-plugin.md): both are built from the same source and run the same Python scripts.
 
-Codex can also reach UAIP through the [MCP Bridge](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/connections.md#mcp-bridge), which also works with the demo build. The two are alternatives; you do not need both.
+Codex can also connect to UAIP through the [MCP Bridge](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/connections.md#mcp-bridge), which also works with the demo build. The two are alternatives; you do not need both.
 
 ---
 
@@ -24,9 +24,9 @@ codex plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins
 codex plugin add uaip@uaip-tools
 ```
 
-Then start a new Codex session in your UE project folder (the one that contains the `.uproject` file). The skills are listed as `$uaip:launch`, `$uaip:exec` and so on.
+Then start a new Codex session in your UE project folder (the folder containing the `.uproject` file). The skills are listed as `$uaip:launch`, `$uaip:exec`, and so on.
 
-To stay on one version or try the one in development, see [Choosing a version](../../README.md#choosing-a-version).
+To pin a specific version or try the development branch, see [Choosing a version](../../README.md#choosing-a-version).
 
 ## Update
 
@@ -65,10 +65,10 @@ Exit codes and the files written under `Saved/UAIP/` are the same as for the Cla
 
 ## Approvals and the sandbox
 
-- **Starting the editor needs your approval.** On Windows, Codex's sandbox can run programs as a separate Windows user, and the editor has to run as you. `$uaip:launch` therefore asks to run outside the sandbox. If you decline, or in a session that cannot ask (such as `codex exec`), start the editor yourself.
-- **The other skills can run inside the sandbox** in a session that may write to the project folder. They talk to the editor on this PC, write requests to `Saved/UAIP/Requests/`, and save results to `Saved/UAIP/temp/`.
-- **What a command may do is decided by the editor**, through its [Capability grants and SafetyPolicy](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/safety.md), not by Codex's sandbox. The editor runs outside the sandbox, so a command it allows can change files that Codex itself cannot.
-- **Where credentials go.** Before sending its token, the plugin checks that the program on the port is this project's UAIP editor. See [Security → Instance proof](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/security.md#instance-proof).
+- **Starting the editor requires your approval.** On Windows, Codex's sandbox can run programs as a separate Windows user, whereas the editor must run as your user account. `$uaip:launch` therefore requests to run outside the sandbox. If you decline, or in a non-interactive session that cannot prompt (such as `codex exec`), start the editor yourself.
+- **The other skills run inside the sandbox** in any session permitted to write to the project folder. They communicate with the editor on this PC, write requests to `Saved/UAIP/Requests/`, and save results to `Saved/UAIP/temp/`.
+- **What a command may do is controlled by the editor**, through its [Capability grants and SafetyPolicy](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/safety.md), not by Codex's sandbox. Because the editor runs outside the sandbox, any command it allows can modify files that Codex itself cannot.
+- **Where credentials go.** Before sending its authentication token, the plugin verifies that the program on the target port is this project's UAIP editor. See [Security → Instance proof](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/security.md#instance-proof).
 
 ---
 

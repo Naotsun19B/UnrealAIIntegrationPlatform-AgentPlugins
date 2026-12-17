@@ -1,13 +1,14 @@
 # uaip-result-view
 
-A Claude Code Mod that redraws the transcript rows of UAIP MCP tool calls (the `uaip_*` tools of the
-UAIP MCP bridge).
-By default those rows show only the first characters of the response JSON, so a person following the
-session cannot tell which command ran or how it ended. This Mod draws a summary instead.
-**Only the drawing changes: the result the model reads is left exactly as the bridge returned it.**
+A Claude Code Mod that renders the transcript rows of UAIP MCP tool calls (the `uaip_*` tools of the
+UAIP MCP Bridge) as readable summaries.
+By default, those rows show only the first few characters of the response JSON, making it hard for
+anyone following the session to tell which command ran or how it ended. This Mod displays a
+structured summary instead.
+**Only the display changes: the result the model reads is left exactly as the bridge returned it.**
 
 It is separate from the `uaip` plugin (the skills that drive UAIP over HTTP). This Mod only affects
-calls made through the UAIP MCP bridge, and it does not need the `uaip` plugin.
+calls made through the UAIP MCP Bridge, and it does not require the `uaip` plugin.
 
 ## What it shows
 
@@ -42,12 +43,12 @@ UAIP ▸ Execute  UAIP.Editor.Observation.CaptureActiveWindowImage
 ## Requirements
 
 - Claude Code with Mod support. The Mod API is marked EARLY ACCESS and may change between Claude Code
-  releases. If UAIP rows go back to raw JSON after a Claude Code update, start Claude Code with
-  `claude --debug` and look for the `ui.render (ToolUse)` lines in the log: they say why the drawn
-  tree was rejected.
-- The UAIP MCP bridge, registered in Claude Code under the server name `uaip`, or a name that starts
+  releases. If UAIP rows revert to raw JSON after a Claude Code update, start Claude Code with
+  `claude --debug` and look for `ui.render (ToolUse)` lines in the log to see why rendering was
+  rejected.
+- The UAIP MCP Bridge, registered in Claude Code under the server name `uaip`, or a name starting
   with `uaip-` or `uaip_` (in any letter case, such as `UAIP_MyProject`). The bridge's installer
-  registers a name of that form. Calls to a server named any other way are drawn as usual.
+  registers a name of that form. Calls to servers named otherwise are rendered normally.
 
 ## Installing
 

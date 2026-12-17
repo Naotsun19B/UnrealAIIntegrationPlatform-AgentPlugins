@@ -1,10 +1,10 @@
 # UAIP Claude Code Plugin
 
-Eight Claude Code skills (`/uaip:*`) that let Claude Code drive, observe and test a UE Editor
-project through the **Unreal AI Integration Platform (UAIP)** HTTP API. Every skill runs a
-bundled Python script that finds the right command, reads its parameter schema, and executes it
-against this project's editor — never a guess at parameter names, and never a shell command typed
-by the model.
+Eight Claude Code skills (`/uaip:*`) that let Claude Code drive, observe, and test a UE Editor
+project directly through the **Unreal AI Integration Platform (UAIP)** HTTP API. Every skill runs a
+bundled Python script that locates the right command, reads its parameter schema, and executes it
+against this project's editor — without guessing parameter names or having the model compose raw
+shell commands.
 
 ## Supported environment
 
@@ -16,7 +16,7 @@ by the model.
   Store. Install Python from [python.org](https://www.python.org/) (or another real
   distribution) and make sure it comes before the Store alias on `PATH`.
 - **UAIP 1.2.0 or later**, running with its HTTP API enabled (not MCP-only mode, and not the demo
-  build — see "This plugin vs. an MCP server" below).
+  build — see [This plugin vs. an MCP server for UAIP](#this-plugin-vs-an-mcp-server-for-uaip) below).
 - This release's own checks confirm every bundled script parses under Python 3.10's grammar, so a
   script written with newer-only syntax would be caught before it ships. They do **not** check
   standard-library differences between 3.10 and later versions — a function or argument that only
@@ -135,10 +135,10 @@ together. See that component's own documentation for how to set it up.
 
 ## The other plugin in this marketplace
 
-The `uaip-tools` marketplace also lists `uaip-result-view`, a Mod that draws UAIP MCP tool calls in
+The `uaip-tools` marketplace also lists `uaip-result-view`, a Mod that displays UAIP MCP tool calls in
 the transcript as readable summaries. Install it with
 `/plugin install uaip-result-view@uaip-tools`; its README is under `plugins/uaip-result-view/`.
-This plugin does not need it.
+This plugin does not require it.
 
 ## Exit codes
 

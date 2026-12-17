@@ -1,17 +1,17 @@
 # UAIP result view for Paseo
 
-A Paseo plugin that redraws the timeline rows of UAIP MCP tool calls (the `uaip_*` tools of the UAIP
-MCP bridge). By default Paseo shows those rows as the tool name and the raw response JSON, so a person
-following the session on the desktop or phone app cannot tell which command ran, how it ended, or what
-the editor captured. This plugin draws a one-line summary instead, and shows the images the command
-saved as thumbnails you can tap to enlarge.
-**Only the drawing changes: the result the agent reads is left exactly as the bridge returned it.**
+A Paseo plugin that renders the timeline rows of UAIP MCP tool calls (the `uaip_*` tools of the UAIP
+MCP Bridge) as readable summaries. By default, Paseo displays those rows as the tool name and raw
+response JSON, making it hard for anyone following the session on the desktop or phone app to tell
+which command ran, how it ended, or what the editor captured. This plugin displays a concise summary
+instead, and shows images saved by the command as thumbnails you can tap to enlarge.
+**Only the display changes: the result the agent reads is left exactly as the bridge returned it.**
 
 It is the Paseo counterpart of the `uaip-result-view` Claude Code Mod (`plugins/uaip-result-view`).
-Paseo does not run Mods, so the two are separate and do not need each other.
+Paseo does not run Mods, so the two are separate and do not require each other.
 
-The full guide, with the list of verified environments, is the
-[Paseo plugin](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/blob/main/docs/en/paseo-plugin.md) page.
+For the full guide, including the list of verified environments, see the
+[Paseo Plugin](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/blob/main/docs/en/paseo-plugin.md) page.
 
 ## What it shows
 
@@ -46,34 +46,34 @@ Run `paseo plugin remove uaip`.
 
 ## When an image cannot be found
 
-The plugin finds an image by the session id in the result and reads `Saved/UAIP/<SessionId>/` under the
-project that contains the agent's working folder. In these cases the row shows a one-line reason in
-place of the thumbnail (the summary itself is still drawn):
+The plugin locates an image using the session ID in the result and reads `Saved/UAIP/<SessionId>/`
+under the project containing the agent's working folder. In the following cases, the row shows a
+one-line reason in place of the thumbnail (the summary itself is still displayed):
 
 | Situation | Why |
 |---|---|
-| The project sets `AllowedArtifactDirectory` | The artifacts are saved outside `Saved/UAIP` |
-| The agent runs in a git worktree | The editor wrote the files in the main checkout's `Saved/UAIP`, not in the worktree. It is not found if the editor was never started there |
+| The project sets `AllowedArtifactDirectory` | Artifacts are saved outside `Saved/UAIP` |
+| The agent runs in a git worktree | The editor wrote the files to the main checkout's `Saved/UAIP` rather than the worktree; images are not found if the editor was never started there |
 | The agent's working folder is more than 8 levels below the project, or above it | The project root (the folder with the `.uproject`) is searched upward from the working folder, up to 8 levels. The home folder and drive roots are never searched |
-| `Saved`, `Saved/UAIP`, the session folder or a type folder is a symbolic link or junction | Links are refused |
+| `Saved`, `Saved/UAIP`, the session folder, or a type folder is a symbolic link or junction | Links are not followed |
 | The agent was deleted | Its working folder is no longer known |
-| The row has no session id (a tool the bridge answered itself) | There is nothing to look up |
+| The row has no session ID (a tool answered directly by the bridge) | There is nothing to look up |
 
-Only the folders `Captures`, `Dumps`, `Logs`, `Reports`, `Bundles` and `Traces` of a session are
-searched, and only files named the way UAIP names them.
+Only the `Captures`, `Dumps`, `Logs`, `Reports`, `Bundles`, and `Traces` folders of a session are
+searched, and only files matching UAIP's naming convention are returned.
 
 ## Trust and what is kept
 
-- The plugin serves images to every app paired with your Paseo daemon, for any agent whose id the app
+- The plugin serves images to every app paired with your Paseo daemon, for any agent whose ID the app
   knows. It assumes the daemon belongs to one person and runs with that person's permissions. This is
   looser than UAIP's own per-session limits.
-- Only a downscaled PNG is returned: never the original file, and not the metadata chunks inside it. The
-  plugin takes no paths from the app; it only follows ids.
-- **A thumbnail of an image you deleted can still be shown for a while.** Downscaled images are cached
-  in the plugin (up to 32 MiB) and the cache does not notice that the file is gone. It stays until it is
-  evicted or the daemon restarts, even if you deleted the image because something that should not have
-  been visible was in it. To drop it at once, run `paseo plugin reload uaip`, or restart the Paseo
-  daemon.
+- Only a downscaled PNG is returned: never the original file, and without its metadata chunks. The
+  plugin takes no file paths from the app; it only resolves IDs.
+- **A thumbnail of a deleted image may remain visible for a while.** Downscaled images are cached in
+  memory by the plugin (up to 32 MiB), and the cache does not watch for file deletions. A cached
+  thumbnail remains until it is evicted or the daemon restarts, even if you deleted the image because
+  it contained sensitive content. To clear it immediately, run `paseo plugin reload uaip` or restart
+  the Paseo daemon.
 
 ## Layout
 
