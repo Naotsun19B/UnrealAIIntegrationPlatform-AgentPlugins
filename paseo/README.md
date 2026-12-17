@@ -34,19 +34,11 @@ The full guide, with the list of verified environments, is the
 
 ## Installing
 
-1. Download `UAIP-Paseo-<version>.zip` and its `.sha256` file from the GitHub Releases page of this
-   repository, and check the SHA-256 (`Get-FileHash <zip> -Algorithm SHA256` must match
-   the first line of the `.sha256` file).
-2. Extract it into a permanent folder only you can write to. The zip's top-level folder is
-   `UAIPPaseoPlugin/`.
-3. Run `paseo plugin install <path to the extracted UAIPPaseoPlugin folder> --id uaip`.
+Run `paseo plugin install git:Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins:paseo --id uaip`.
 
-## Updating, or rolling back
+## Updating
 
-1. Delete **everything inside** the folder you installed from, so no file of the old version is left
-   behind.
-2. Extract the zip for the version you want into it.
-3. Run `paseo plugin reload uaip`.
+Run `paseo plugin update uaip`.
 
 ## Removing
 

@@ -13,7 +13,7 @@ Unreal Engine 用プラグイン [Unreal AI Integration Platform（UAIP）](http
 | [`uaip`](../../plugins/uaip/README.md) | Claude Code | UAIP の HTTP API を通して Unreal Editor の起動・操作・キャプチャ・テストを行う `/uaip:*` スキル | 公開済み |
 | [Codex 版の `uaip`](../../codex/uaip/README.md) | Codex | 同じスキルを `$uaip:*` として使える | このリポジトリから導入可 |
 | [`uaip-result-view`](../../plugins/uaip-result-view/README.md) | Claude Code | UAIP の MCP ツールの呼び出しを、会話の中で読みやすい要約として表示 | 公開済み |
-| [UAIP result view for Paseo](../../paseo/README.md) | [Paseo](https://paseo.sh) | 同じ要約を Paseo に表示。キャプチャした画像のサムネイル付き | 未公開 |
+| [UAIP result view for Paseo](../../paseo/README.md) | [Paseo](https://paseo.sh) | 同じ要約を Paseo に表示。キャプチャした画像のサムネイル付き | このリポジトリから導入可 |
 
 それぞれ独立しているので、必要なものだけを入れてください。各プラグインの README は英語です。
 
@@ -53,6 +53,12 @@ Codex:
 ```
 codex plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins
 codex plugin add uaip@uaip-tools
+```
+
+Paseo:
+
+```
+paseo plugin install git:Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins:paseo --id uaip
 ```
 
 Claude Code 用プラグインの版ごとの zip とチェックサムは [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) にあります。このリポジトリのソースは、公開済みの zip より新しいことがあります。

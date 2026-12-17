@@ -25,23 +25,27 @@ Claude Code 向けの Mod [Result View](uaip-result-view.md) の Paseo 版で、
 
 ## インストール
 
-このプラグインは独自の zip で配布します。パッケージの取得などの追加作業は要りません。まだ公開した版はなく、以下は zip を Releases に載せた後の手順です。
+このリポジトリから導入します。ほかにダウンロードするものはなく、Paseo を止める必要もありません。
 
-1. [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases)（タグ `Paseo-v<X.Y.Z>`）から `UAIP-Paseo-<X.Y.Z>.zip` と `.sha256` ファイルをダウンロードし、チェックサムを検証します
-2. 自分だけが書き込める恒久的なフォルダに展開します。UE プロジェクトのフォルダや、エージェントの作業フォルダの外にしてください。展開後にそのフォルダを消さないでください。zip の中身は `UAIPPaseoPlugin` フォルダ 1 つです
-3. その `UAIPPaseoPlugin` フォルダ（`paseo-plugin.json` が入っているフォルダ。展開先のフォルダではありません）を、id `uaip` の Paseo プラグインとして導入します
+```
+paseo plugin install git:Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins:paseo --id uaip
+```
 
-   ```
-   paseo plugin install <展開したフォルダ>\UAIPPaseoPlugin --id uaip
-   ```
+末尾の `:paseo` は、リポジトリの中のプラグインのフォルダです。id `uaip` のプラグインを別の場所から導入済みなら、先に `paseo plugin remove uaip` で外してください。Paseo のプラグインは、サンドボックスなしで利用者の権限で動きます。導入の前に配布元を確かめてください。
 
-以後、UAIP の行が要約で出ます。Paseo を止める必要はありません。
+以後、UAIP の行が要約で出ます。
+
+`paseo` が見つからないときは、デスクトップアプリに同梱の `%LOCALAPPDATA%\Programs\Paseo\resources\bin\paseo.cmd` を使います。
+
+このプラグインの zip は Releases にはありません。
 
 ## 更新
 
-1. 展開したフォルダの**中身を消します**。上書きして展開すると、古い版のファイルが残ります
-2. 新しい版を同じフォルダへ展開します
-3. `paseo plugin reload uaip` を実行します
+```
+paseo plugin update uaip
+```
+
+Paseo が新しい版を表示し、適用の前に確認します。
 
 ## 削除
 
@@ -93,10 +97,10 @@ Paseo のデーモンにペアリングした端末からは、見ているエ�
 
 ## Result View（Mod）との関係
 
-[Result View](uaip-result-view.md) は同じ役割を Claude Code の中（VS Code 拡張・デスクトップアプリ・ターミナル）で担います。要約の規則を共有しているので、どちらでも行は同じ読み方になります。ただし別のパッケージで、版も別です（`ResultView-v<X.Y.Z>` と `Paseo-v<X.Y.Z>`）。片方を導入しても、もう片方は入りません。
+[Result View](uaip-result-view.md) は同じ役割を Claude Code の中（VS Code 拡張・デスクトップアプリ・ターミナル）で担います。要約の規則を共有しているので、どちらでも行は同じ読み方になります。ただし別のパッケージで、版も別です。片方を導入しても、もう片方は入りません。
 
 ---
 
 ## ライセンス
 
-MIT。ライセンス本文はリリースアーカイブに `LICENSE` として同梱されます。
+MIT。本文は [LICENSE](../../paseo/LICENSE) にあります。

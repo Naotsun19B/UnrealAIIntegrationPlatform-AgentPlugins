@@ -13,7 +13,7 @@ Plugins for AI agent apps that work with the [Unreal AI Integration Platform (UA
 | [`uaip`](plugins/uaip/README.md) | Claude Code | `/uaip:*` skills that launch, operate, capture and test the Unreal Editor through the UAIP HTTP API | Released |
 | [`uaip` for Codex](codex/uaip/README.md) | Codex | The same skills as `$uaip:*` | Available from this repository |
 | [`uaip-result-view`](plugins/uaip-result-view/README.md) | Claude Code | Draws UAIP MCP tool calls in the transcript as readable summaries | Released |
-| [UAIP result view for Paseo](paseo/README.md) | [Paseo](https://paseo.sh) | Draws the same summaries in Paseo, with thumbnails of captured images | Not released yet |
+| [UAIP result view for Paseo](paseo/README.md) | [Paseo](https://paseo.sh) | Draws the same summaries in Paseo, with thumbnails of captured images | Available from this repository |
 
 The plugins are independent. Install only the ones you need.
 
@@ -53,6 +53,12 @@ Codex:
 ```
 codex plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins
 codex plugin add uaip@uaip-tools
+```
+
+Paseo:
+
+```
+paseo plugin install git:Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins:paseo --id uaip
 ```
 
 Zips with checksums for each version of the Claude Code plugins are on the [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) page. The source in this repository can be newer than those zips.

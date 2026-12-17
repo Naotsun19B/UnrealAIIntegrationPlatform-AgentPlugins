@@ -21,23 +21,27 @@ Verified environments: the Paseo desktop app and Android. iOS has not been verif
 
 ## Install
 
-The plugin ships as its own zip, with no packages to fetch. No version has been released yet; the steps below apply once the zip is on the Releases page.
+Install it from this repository. Nothing else has to be downloaded, and Paseo does not need to be stopped:
 
-1. Download `UAIP-Paseo-<X.Y.Z>.zip` and the `.sha256` file from the [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) (tag `Paseo-v<X.Y.Z>`) and verify the checksum.
-2. Extract it to a permanent folder that only you can write to, outside the UE project folder and outside any agent's working folder. Do not delete the folder afterwards. The zip holds one top-level folder, `UAIPPaseoPlugin`.
-3. Install that `UAIPPaseoPlugin` folder (the one holding `paseo-plugin.json`, not the folder you extracted into) as a Paseo plugin with the id `uaip`:
+```
+paseo plugin install git:Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins:paseo --id uaip
+```
 
-   ```
-   paseo plugin install <extracted folder>\UAIPPaseoPlugin --id uaip
-   ```
+The `:paseo` at the end is the folder of the plugin in the repository. If a plugin with the id `uaip` is already installed from another place, remove it first with `paseo plugin remove uaip`. Paseo plugins run with your permissions and without a sandbox, so check the source before you install one.
 
-From then on, UAIP rows are drawn as summaries. Paseo does not need to be stopped.
+From then on, UAIP rows are drawn as summaries.
+
+If `paseo` is not found, the desktop app carries it at `%LOCALAPPDATA%\Programs\Paseo\resources\bin\paseo.cmd`.
+
+There is no zip of this plugin on the Releases page.
 
 ## Update
 
-1. **Delete everything inside the folder you extracted to.** Extracting over it leaves the files of the old version behind.
-2. Extract the new version to the same folder.
-3. Run `paseo plugin reload uaip`.
+```
+paseo plugin update uaip
+```
+
+Paseo shows the new version and asks before applying it.
 
 ## Remove
 
@@ -89,10 +93,10 @@ A device paired with your Paseo daemon can read the images of any agent on that 
 
 ## Relationship to the Result View Mod
 
-[Result View](uaip-result-view.md) does the same job inside Claude Code (VS Code extension, desktop app, terminal). The two share the summary rules, so a row reads the same in either place, but they are separate packages with their own versions (`ResultView-v<X.Y.Z>` and `Paseo-v<X.Y.Z>`). Installing one does not install the other.
+[Result View](uaip-result-view.md) does the same job inside Claude Code (VS Code extension, desktop app, terminal). The two share the summary rules, so a row reads the same in either place, but they are separate packages with their own versions. Installing one does not install the other.
 
 ---
 
 ## License
 
-MIT. The license text ships inside the release archive as `LICENSE`.
+MIT. See [LICENSE](../../paseo/LICENSE).
