@@ -54,7 +54,7 @@ describe('resolve: finding the project', () => {
     expect(result).toEqual({
       status: 'ok',
       root,
-      base: fs.realpathSync(path.join(root, 'Saved', 'UAIP')),
+      base: fs.realpathSync.native(path.join(root, 'Saved', 'UAIP')),
     });
   });
 

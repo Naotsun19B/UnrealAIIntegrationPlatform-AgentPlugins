@@ -237,7 +237,7 @@ beforeEach(() => {
   scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'uaip-session-listing-'));
   const uaip = path.join(scratch, 'Project', 'Saved', 'UAIP');
   fs.mkdirSync(uaip, { recursive: true });
-  base = fs.realpathSync(uaip);
+  base = fs.realpathSync.native(uaip);
 });
 
 afterEach(() => {

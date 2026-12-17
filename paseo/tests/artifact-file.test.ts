@@ -14,7 +14,7 @@ let base: string;
 let outside: string;
 
 beforeEach(() => {
-  root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'uaip-artifact-file-')));
+  root = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'uaip-artifact-file-')));
   base = path.join(root, 'Saved', 'UAIP');
   outside = path.join(root, 'Elsewhere');
   fs.mkdirSync(path.join(base, 'S1', 'Captures'), { recursive: true });
