@@ -62,17 +62,18 @@ VS Code 拡張とデスクトップアプリでは、要約を呼び出しの行
 ```
 
 実行後に Claude Code を再起動します。更新するときは `/plugin marketplace update uaip-tools` と
-`/plugin update uaip-result-view@uaip-tools` を実行し、Claude Code を再起動します。リポジトリの現在のソースが入るので、
-最新の zip より新しいことがあります。
+`/plugin update uaip-result-view@uaip-tools` を実行し、Claude Code を再起動します。新しい版は
+この方法だけで配布します。版を固定する方法と、開発中の版を試す方法は、[版を選ぶ](overview.md#版を選ぶ) にあります。
 
 展開した zip から `uaip-tools` を登録済みの場合は、先に `/plugin marketplace remove uaip-tools` を実行して
 ください。そこから入れたプラグインも一緒に削除されるので、使うものを入れ直します。
 
-### リリースの zip から
+### 過去の版を zip から
 
-版を固定し、入れる前に SHA-256 を確かめたい場合はこちらを使います。
+[Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) の zip は
+0.1.1 までの過去の版です。新しい版の zip は作りません。
 
-この Mod は独自の zip で配布しますが、[Claude Code Plugin](claude-code-plugin.md) と同じ `uaip-tools`
+この Mod の zip は Claude Code Plugin とは別ですが、[Claude Code Plugin](claude-code-plugin.md) と同じ `uaip-tools`
 marketplace に属します。2 つの zip は同じ `UAIPClaudeCodePlugin` フォルダに展開され、同じ marketplace の
 ファイルを持つので、どちらか一方だけでも両方でもインストールできます。
 
@@ -94,7 +95,7 @@ marketplace に属します。2 つの zip は同じ `UAIPClaudeCodePlugin` フ�
 
 ## ダウンロードの検証
 
-各リリースは zip の隣に `.sha256` ファイルを公開します。中身は 2 行です。
+zip のある各リリースは、zip の隣に `.sha256` ファイルを公開します。中身は 2 行です。
 
 ```
 <sha-256 の 16 進、小文字>  UAIP-ResultView-<version>.zip
@@ -112,7 +113,9 @@ Get-FileHash UAIP-ResultView-<version>.zip -Algorithm SHA256
 
 ## アップデート・ロールバック
 
-リリースの zip から入れた場合の手順です。
+GitHub から入れた場合の更新は、上記 [GitHub から](#github-から) のとおりです。zip から入れた場合に新しい版へ
+上げるには、`/plugin marketplace remove uaip-tools` を実行してから GitHub から入れ直します。以下は、zip から
+入れたものを別の過去の版の zip に入れ替える手順です。
 
 1. 展開した `UAIPClaudeCodePlugin` フォルダの中の `plugins/uaip-result-view` フォルダを削除します。
    他は消さないでください。`plugins/uaip` は Claude Code Plugin のものです

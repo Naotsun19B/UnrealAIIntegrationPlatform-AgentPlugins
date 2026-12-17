@@ -33,7 +33,7 @@ From then on, UAIP rows are drawn as summaries.
 
 If `paseo` is not found, the desktop app carries it at `%LOCALAPPDATA%\Programs\Paseo\resources\bin\paseo.cmd`.
 
-There is no zip of this plugin on the Releases page.
+To stay on one version or try the one in development, see [Choosing a version](../../README.md#choosing-a-version).
 
 ## Update
 

@@ -61,7 +61,30 @@ Paseo:
 paseo plugin install git:Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins:paseo --id uaip
 ```
 
-Zips with checksums for each version of the Claude Code plugins are on the [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) page. The source in this repository can be newer than those zips.
+## Choosing a version
+
+| What you want | What to specify |
+|---|---|
+| The stable version (recommended) | Nothing. You get the `main` branch, which only changes when a version is published |
+| One fixed version | The tag of that version: `ClaudeCodePlugin-v<version>`, `CodexPlugin-v<version>`, `ResultView-v<version>` or `PaseoPlugin-v<version>` |
+| The version in development | The `next` branch. It can be incomplete or broken |
+
+```
+# Claude Code
+/plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins#ClaudeCodePlugin-v1.1.0
+
+# Codex
+codex plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins --ref CodexPlugin-v1.1.0
+
+# Paseo
+paseo plugin install git:Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins:paseo --id uaip --ref PaseoPlugin-v0.1.0
+```
+
+A tag holds the whole repository, so every plugin you install from it stays at the version it had then, and updating changes nothing.
+
+To switch to another tag or branch in Claude Code or Codex, remove the marketplace first (`/plugin marketplace remove uaip-tools` or `codex plugin marketplace remove uaip-tools`), then add it again and reinstall the plugins. In Paseo, run `paseo plugin update uaip --ref <tag or branch>`.
+
+The tags `ClaudeCodePlugin-v1.0.0` and `ResultView-v0.1.0` hold the files of the version after them. Get those two versions from the zips on the [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) page, which are kept for past versions of the Claude Code plugins. New versions have no zip.
 
 ## License
 

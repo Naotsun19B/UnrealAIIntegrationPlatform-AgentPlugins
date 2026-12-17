@@ -61,7 +61,30 @@ Paseo:
 paseo plugin install git:Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins:paseo --id uaip
 ```
 
-Claude Code 用プラグインの版ごとの zip とチェックサムは [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) にあります。このリポジトリのソースは、公開済みの zip より新しいことがあります。
+## 版を選ぶ
+
+| 入れたいもの | 指定 |
+|---|---|
+| 安定版（推奨） | 指定なし。`main` ブランチが入ります。`main` が変わるのは、版を公開したときだけです |
+| 特定の版に固定 | その版のタグ。`ClaudeCodePlugin-v<版>`・`CodexPlugin-v<版>`・`ResultView-v<版>`・`PaseoPlugin-v<版>` |
+| 開発中の版 | `next` ブランチ。未完成の部分や不具合を含むことがあります |
+
+```
+# Claude Code
+/plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins#ClaudeCodePlugin-v1.1.0
+
+# Codex
+codex plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins --ref CodexPlugin-v1.1.0
+
+# Paseo
+paseo plugin install git:Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins:paseo --id uaip --ref PaseoPlugin-v0.1.0
+```
+
+タグはリポジトリ全体を指します。タグから入れたプラグインはどれもその時点の版のままで、更新の操作をしても変わりません。
+
+Claude Code と Codex で別のタグやブランチに切り替えるときは、先にマーケットプレイスの登録を外し（`/plugin marketplace remove uaip-tools` か `codex plugin marketplace remove uaip-tools`）、登録し直してからプラグインを入れ直します。Paseo では `paseo plugin update uaip --ref <タグかブランチ>` を実行します。
+
+タグ `ClaudeCodePlugin-v1.0.0` と `ResultView-v0.1.0` の中身は、それぞれ次の版のものです。この 2 つの版は [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) の zip から入れてください。zip は Claude Code 用プラグインの過去の版のために残しているもので、新しい版の zip はありません。
 
 ## ライセンス
 

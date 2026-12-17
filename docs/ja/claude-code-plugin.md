@@ -36,15 +36,16 @@ Claude Code から UAIP の HTTP API に**直接**アクセスし、UE Editor �
 ```
 
 実行後に Claude Code を再起動します。更新するときは `/plugin marketplace update uaip-tools` と
-`/plugin update uaip@uaip-tools` を実行し、Claude Code を再起動します。リポジトリの現在のソースが入るので、
-最新の zip より新しいことがあります。
+`/plugin update uaip@uaip-tools` を実行し、Claude Code を再起動します。新しい版は
+この方法だけで配布します。版を固定する方法と、開発中の版を試す方法は、[版を選ぶ](overview.md#版を選ぶ) にあります。
 
 展開した zip から `uaip-tools` を登録済みの場合は、先に `/plugin marketplace remove uaip-tools` を実行して
 ください。そこから入れたプラグインも一緒に削除されるので、使うものを入れ直します。
 
-### リリースの zip から
+### 過去の版を zip から
 
-版を固定し、入れる前に SHA-256 を確かめたい場合はこちらを使います。
+[Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) の zip は
+1.1.0 までの過去の版です。新しい版の zip は作りません。
 
 1. リリース zip と、同梱の `.sha256` ファイルを、[Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases)
    （タグ `ClaudeCodePlugin-v<X.Y.Z>`、アセット `UAIP-ClaudeCodePlugin-<X.Y.Z>.zip`）からダウンロードし、
@@ -61,7 +62,7 @@ Claude Code から UAIP の HTTP API に**直接**アクセスし、UE Editor �
 
 ## ダウンロードの検証
 
-各リリースには zip と並んで `.sha256` ファイルが公開されており、2 行の内容になっています。
+zip のある各リリースには、zip と並んで `.sha256` ファイルが公開されており、2 行の内容になっています。
 
 ```
 <sha-256 の16進数、小文字>  UAIP-ClaudeCodePlugin-<version>.zip
@@ -80,12 +81,14 @@ Get-FileHash UAIP-ClaudeCodePlugin-<version>.zip -Algorithm SHA256
 
 ## アップデート・古いリリースへのロールバック
 
-リリースの zip から入れた場合の手順です。
+GitHub から入れた場合の更新は、上記 [GitHub から](#github-から) のとおりです。zip から入れた場合に新しい版へ
+上げるには、`/plugin marketplace remove uaip-tools` を実行してから GitHub から入れ直します。以下は、zip から
+入れたものを別の過去の版の zip に入れ替える手順です。
 
 1. 展開先フォルダの中の `plugins/uaip` フォルダを削除してください。上書きだけのアップデートでは、新しい
    バージョンで削除されたはずの古いファイルが残ってしまうことがあります。`plugins/uaip-result-view` が
    あれば消さないでください。別の zip で配布している [Result View](uaip-result-view.md) の Mod です。
-2. 目的のバージョン（アップデートなら最新リリース、ロールバックなら古いリリース）の zip を展開します。
+2. 目的のバージョンの zip を展開します。
 3. Claude Code で `/plugin marketplace update uaip-tools` を実行し、続けて `/plugin update uaip@uaip-tools` を
    実行してから再起動します。marketplace の更新だけではフォルダを読み直すだけで、インストール済みの版は
    `/plugin update` で置き換えるまで古いままです（巻き戻しもこの手順で行います）。
@@ -210,7 +213,7 @@ python "<展開先フォルダ>/plugins/uaip/scripts/exec.py" "UAIP.Editor.Execu
 | 使用するトランスポート | UAIP の HTTP API へ直接 | MCP over stdio → Bridge プロセス → UAIP の HTTP API |
 | Claude Code 以外のクライアントに対応 | しない（Codex には[専用の版](codex-plugin.md)があります） | する（Codex CLI・Claude Desktop・Cursor・Windsurf・Copilot — [接続方法](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/ja/connections.md#mcp-bridge) 参照） |
 | デモ版での利用 | 不可 — HTTP API は製品版限定 | 可 — MCP トランスポートはデモ版でも利用可能 |
-| 配布 | このリポジトリと [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases)、`uaip-tools` マーケットプレイス | [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases)、Bridge のリリースアーカイブ |
+| 配布 | このリポジトリ（`uaip-tools` マーケットプレイス） | [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases)、Bridge のリリースアーカイブ |
 
 ---
 
@@ -258,8 +261,8 @@ python "<展開先フォルダ>/plugins/uaip/scripts/exec.py" "UAIP.Editor.Execu
 ## リリースのチェックサム
 
 各リリースの SHA-256 は、独立した第二の情報源としてここに記録します — ダウンロードに同梱の `.sha256`
-ファイル（上記 [ダウンロードの検証](#ダウンロードの検証) 参照）と突き合わせてください。リリース時に記入
-します。本プラグイン自身のバージョンと、要求する UAIP の最小バージョンもここに記録します。
+ファイル（上記 [ダウンロードの検証](#ダウンロードの検証) 参照）と突き合わせてください。zip を公開した
+過去の版だけを載せています。本プラグイン自身のバージョンと、要求する UAIP の最小バージョンもここに記録します。
 
 | バージョン | 要求バージョン | SHA-256（`UAIP-ClaudeCodePlugin-<version>.zip`） |
 |---|---|---|

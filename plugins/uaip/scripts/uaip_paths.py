@@ -315,15 +315,14 @@ def open_authenticated(url: str, project_root: Path, timeout: float):
 
 # ---------------------------------------------------------------------------
 # Instance proof: confirming a port is this project's UAIP editor before any
-# credential is attached to it (Architecture Section 6.15).
+# credential is attached to it.
 # ---------------------------------------------------------------------------
 
 
 class InstanceProofFailure(str, Enum):
     """Why verify_instance_proof() could not trust `host:port` before any credential is sent.
 
-    Every member is one of the distinguishable rejection reasons Architecture
-    Section 6.15 calls for, so a caller (exec.py, launch_editor.py) can choose
+    Every member is one of the distinguishable rejection reasons, so a caller (exec.py, launch_editor.py) can choose
     a different message for each rather than a single generic "could not
     verify".
     """
@@ -543,7 +542,7 @@ def verify_instance_proof(
 ) -> InstanceProofResult:
     """Confirm `host:port` is this project's UAIP editor before any credential is sent.
 
-    Implements Architecture Section 6.15's client-side procedure: generate a
+    Implements the client side of the instance proof: generate a
     fresh challenge, GET PATH_INSTANCE_PROOF with it (no credential attached -
     this is the one route that answers without one), validate the response's
     shape and Algorithm/Version, look up the local instance secret for `port`,

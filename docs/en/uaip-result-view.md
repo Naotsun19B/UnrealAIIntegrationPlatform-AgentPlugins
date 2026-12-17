@@ -63,16 +63,17 @@ terminal, the call row is one line and the summary is drawn in the result row be
 ```
 
 Then restart Claude Code. To update, run `/plugin marketplace update uaip-tools` and
-`/plugin update uaip-result-view@uaip-tools`, then restart Claude Code. This installs the current source of the
-repository, which can be newer than the latest zip.
+`/plugin update uaip-result-view@uaip-tools`, then restart Claude Code. New versions are
+published only this way. To stay on one version or try the one in development, see [Choosing a version](../../README.md#choosing-a-version).
 
 If `uaip-tools` is already registered from an extracted zip, run
 `/plugin marketplace remove uaip-tools` first. That also uninstalls the plugins that came from it, so
 install each one you use again.
 
-### From a release zip
+### A past version, from a zip
 
-Use this to pin a version and check its SHA-256 before you install it.
+The zips on the [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) page
+are past versions, up to 0.1.1. New versions do not get a zip.
 
 The Mod ships in its own zip but belongs to the same `uaip-tools` marketplace as the
 [Claude Code Plugin](claude-code-plugin.md). Both zips extract into the same
@@ -97,7 +98,7 @@ did not extract fails with "Source path does not exist"; nothing else is affecte
 
 ## Verifying the download
 
-Each release publishes a `.sha256` file next to the zip, with two lines:
+Each release with a zip has a `.sha256` file next to the zip, with two lines:
 
 ```
 <sha-256 hex, lowercase>  UAIP-ResultView-<version>.zip
@@ -115,7 +116,9 @@ Get-FileHash UAIP-ResultView-<version>.zip -Algorithm SHA256
 
 ## Updating, or rolling back
 
-These steps are for an install from a release zip.
+If you installed from GitHub, update as described in [From GitHub](#from-github) above. To move from a
+zip to a new version, run `/plugin marketplace remove uaip-tools` and install from GitHub. The steps
+below replace one past zip with another.
 
 1. Delete the `plugins/uaip-result-view` folder inside the extracted `UAIPClaudeCodePlugin`
    folder. Leave the rest of the folder alone: `plugins/uaip` belongs to the Claude Code Plugin.

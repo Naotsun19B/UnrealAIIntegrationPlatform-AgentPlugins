@@ -13,7 +13,7 @@ the opposite and both produced silent failures:
 
   1. It never reads a credential and never sends one. Readiness - both for a
      freshly launched editor and for deciding whether one is already running
-     on the target port (Architecture Section 6.5) - is decided by
+     on the target port - is decided by
      ``uaip_paths.verify_instance_proof()``, which confirms the answering
      process holds this project's own instance secret without ever attaching
      a credential to the request it sends.
@@ -80,7 +80,7 @@ POLL_TIMEOUT_SECONDS = 150
 # correctly. Long enough for a same-project editor that is still finishing its
 # own start-up to finish registering its HTTP routes; short enough not to be
 # felt when nothing is actually there and the wait turns out to be wasted.
-# This is the judgement order's only retry (Architecture Section 6.5, step 2).
+# This is the judgement order's only retry.
 EXISTING_INSTANCE_RETRY_DELAY_SECONDS = 3.0
 
 # Invariant: flags in EDITOR_FLAGS, PORT_FLAG_PREFIX and SCENARIO_FLAG must not
@@ -92,8 +92,8 @@ EDITOR_FLAGS = ["-uaip-http-enable", "-Unattended"]
 
 # Appended with the resolved port when it differs from
 # uaip_paths.DEFAULT_EDITOR_PORT; omitted otherwise so a default-port launch
-# starts the editor with exactly the same argv it always has (Architecture
-# Section 6.5). Mirrors HTTPConstants.h FlagPort.
+# starts the editor with exactly the same argv it always has.
+# Mirrors HTTPConstants.h FlagPort.
 PORT_FLAG_PREFIX = "-uaip-http-port="
 
 # Appended only with --enable-scenario. Mirrors UAIPScenarioModule.cpp's
@@ -218,8 +218,8 @@ def find_uproject(project_root: str) -> str:
     """Return the single .uproject in `project_root`, as a forward-slash path.
 
     Exactly one is required - zero or two-or-more both terminate with status
-    2 - matching exec.py's own resolve_project_root() (Architecture Section
-    6.4) via the shared search in uaip_project_root.find_single_uproject().
+    2 - matching exec.py's own resolve_project_root()
+    via the shared search in uaip_project_root.find_single_uproject().
     Two or more is refused rather than resolved by picking one, because
     picking would make the project this tool acts on (and the engine
     association it reads next) depend on directory listing order.
@@ -592,8 +592,8 @@ def _report_resolution_failure(
 
 
 # ---------------------------------------------------------------------------
-# Existing-instance judgement (Architecture Section 6.5, steps 1-2) and
-# post-launch readiness (step 3) - both driven by uaip_paths.verify_instance_
+# Existing-instance judgement and
+# post-launch readiness - both driven by uaip_paths.verify_instance_
 # proof() rather than a bare 401/200 probe. Verification is a strictly
 # stronger signal than "a status line came back": it also confirms the
 # process on the port holds this project's own instance secret, which a
@@ -604,7 +604,7 @@ def _report_resolution_failure(
 def _resolve_existing_instance(
     host: str, port: int, project_root: Path, enable_scenario_requested: bool
 ) -> bool:
-    """Implement Architecture Section 6.5's judgement order, steps 1 and 2.
+    """Decide whether an editor for this project is already running.
 
     Returns True when a verified, usable FullHTTP editor already answers on
     `port` and main() has nothing left to do. Returns False when main() should

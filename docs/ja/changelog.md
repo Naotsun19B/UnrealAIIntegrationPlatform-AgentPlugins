@@ -2,7 +2,7 @@
 
 # 変更履歴
 
-プラグインごとに独立した版の番号を使い、UAIP プラグインや MCP Bridge の版とは連動しません。zip は [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) にあります。
+プラグインごとに独立した版の番号を使い、UAIP プラグインや MCP Bridge の版とは連動しません。導入と更新はこのリポジトリから直接行います。[Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) の zip は過去の版（Claude Code Plugin 1.1.0 と Result View 0.1.1 まで）です。
 
 Claude Code Plugin 1.1.0 と Result View 0.1.1 までの版は、[UAIP のドキュメントのリポジトリ](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/ja/overview.md)で公開し、2026 年 12 月にここへ移しました。ファイルの内容は変えていません。
 

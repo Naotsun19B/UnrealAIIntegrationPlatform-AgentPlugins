@@ -6,7 +6,7 @@ of the port-selection priority it feeds.
 
 launch_editor.py writes this record after a successful launch so a later
 invocation of any tool in this set can find the same port without the caller
-having to remember or retype it. Architecture Section 6.5 is explicit that the
+having to remember or retype it. The
 record is a convenience default only: nothing here proves the port still
 belongs to this project's editor, or even that anything is listening on it at
 all - that proof is uaip_paths.verify_instance_proof()'s job, on every call,
@@ -23,12 +23,12 @@ set allowed to hold a credential or the secret an instance proof is checked
 against: the two responsibilities share a JSON file, not a reason either one
 needs to be audited as a place a secret could leak from.
 
-resolve_port() implements only the *value* half of Architecture Section 6.5's
+resolve_port() implements only the *value* half of the
 launch decision: explicit --port, else the record, else the well-known
 default, with no verification and no fallback past an explicit --port.
 launch_editor.py's own judgement order - verify the port that comes back,
 then decide whether to start a new editor - runs separately, once, against
-whatever this function names. exec.py (Architecture Section 6.4) needs a
+whatever this function names. exec.py needs a
 different shape on top of the same priority: it must fall back from an
 unverified record to the default port, verifying each candidate in turn, but
 never fall back away from an explicit --port. It is expected to build that
@@ -128,8 +128,7 @@ def read_launch_record_port(project_root: Path) -> int | None:
 def write_launch_record(project_root: Path, port: int, scenario_enabled: bool) -> None:
     """Best-effort, atomic write of the launch record.
 
-    Failure is reported but never fatal: Architecture Section 6.5 is explicit
-    that this record is a convenience default, never a safety decision, so a
+    Failure is reported but never fatal: this record is a convenience default, never a safety decision, so a
     launch that otherwise succeeded must not fail just because the record
     could not be written (a read-only Saved/ tree, a full disk). The write
     goes to a temporary file in the same directory and is moved into place
@@ -186,12 +185,12 @@ def resolve_port(explicit_port: int | None, project_root: Path) -> int:
 
     Priority: an explicit --port, else the launch record's port, else the
     well-known default. This is deliberately the *value-only* half of
-    Architecture Section 6.5's decision - launch_editor.py's own judgement
+    the launch decision - launch_editor.py's own judgement
     order (uaip_paths.verify_instance_proof(), then decide whether to launch)
     runs separately, once, against whatever this function returns. It never
     falls back past an explicit --port and never consults the record when one
     was given, matching the "does not move to another candidate" rule
-    Architecture Section 6.4 states for the same priority exec.py uses.
+    exec.py follows for the same priority.
     """
     if explicit_port is not None:
         return explicit_port

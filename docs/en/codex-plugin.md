@@ -26,6 +26,8 @@ codex plugin add uaip@uaip-tools
 
 Then start a new Codex session in your UE project folder (the one that contains the `.uproject` file). The skills are listed as `$uaip:launch`, `$uaip:exec` and so on.
 
+To stay on one version or try the one in development, see [Choosing a version](../../README.md#choosing-a-version).
+
 ## Update
 
 ```

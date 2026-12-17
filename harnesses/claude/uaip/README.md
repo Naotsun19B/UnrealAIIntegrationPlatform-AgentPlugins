@@ -32,53 +32,13 @@ Install from GitHub:
 /plugin install uaip@uaip-tools
 ```
 
-Then restart Claude Code. Or install from a release zip, as below, to pin a version and check its SHA-256.
+Then restart Claude Code. Eight `/uaip:*` skills should now be listed.
 
-1. Download the release zip together with its `.sha256` file from the
-   [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) page, and check it (see "Verifying the
-   download" below).
-2. Extract the zip somewhere **outside** any UE project folder, outside Claude Code's working
-   directory, and outside anything listed in your `additionalDirectories` setting — a permanent
-   folder only you can write to and do not plan to delete, for example
-   `%USERPROFILE%\ClaudePlugins\`. This matters: the extracted `UAIPClaudeCodePlugin` folder is
-   where Claude Code actually runs the pre-approved scripts from, so anyone who can write to it
-   can change what those pre-approved commands do. Treat write access to this folder as
-   equivalent to approval to run code.
-3. In Claude Code, run `/plugin marketplace add <path to the extracted UAIPClaudeCodePlugin folder>`.
-4. Run `/plugin install uaip@uaip-tools`.
-5. Restart Claude Code. Eight `/uaip:*` skills should now be listed.
+## Updating
 
-## Verifying the download
-
-Each release publishes a `.sha256` file next to the zip, with two lines:
-
-```
-<sha-256 hex, lowercase>  UAIP-ClaudeCodePlugin-<version>.zip
-commit <the commit the release was built from>
-```
-
-The same SHA-256 is also recorded in the
-[Claude Code Plugin guide](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/blob/main/docs/en/claude-code-plugin.md#release-checksums), as a second,
-independent source. Compare both before trusting the zip:
-
-```powershell
-Get-FileHash UAIP-ClaudeCodePlugin-<version>.zip -Algorithm SHA256
-```
-
-The printed hash must match the first line of the `.sha256` file (case-insensitively) and the
-value in that guide.
-
-## Updating, or rolling back to an older release
-
-1. Delete the `plugins/uaip` folder inside the folder you extracted to. An update that only
-   overwrites files in place can leave behind files an older version shipped that the new one
-   removed. Leave `plugins/uaip-result-view` alone if it is there: it comes from a separate zip
-   (see "The other plugin in this marketplace" below).
-2. Extract the zip for the version you want — the newest release to update, an older release to
-   roll back.
-3. In Claude Code, run `/plugin marketplace update uaip-tools`, then `/plugin update uaip@uaip-tools`,
-   then restart Claude Code. Updating the marketplace alone only re-reads the folder: the installed copy
-   stays at the old version until `/plugin update` replaces it (this is also what rolls back).
+Run `/plugin marketplace update uaip-tools`, then `/plugin update uaip@uaip-tools`, then restart
+Claude Code. New versions are published only through the GitHub repository. To install a past
+version from its zip, see the [Claude Code Plugin guide](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/blob/main/docs/en/claude-code-plugin.md#installing).
 
 If you started the editor with the watchdog option (see "Starting the editor" below), the watchdog
 is a separate background process running against the old scripts. It exits on its own a few
@@ -176,10 +136,9 @@ together. See that component's own documentation for how to set it up.
 ## The other plugin in this marketplace
 
 The `uaip-tools` marketplace also lists `uaip-result-view`, a Mod that draws UAIP MCP tool calls in
-the transcript as readable summaries. It ships in its own zip (`UAIP-ResultView-<version>.zip`),
-which extracts into the same `UAIPClaudeCodePlugin` folder as this one; its README is under
-`plugins/uaip-result-view/`. Without that zip, `uaip-result-view` still appears in the marketplace,
-and installing it fails with "Source path does not exist". This plugin does not need it.
+the transcript as readable summaries. Install it with
+`/plugin install uaip-result-view@uaip-tools`; its README is under `plugins/uaip-result-view/`.
+This plugin does not need it.
 
 ## Exit codes
 

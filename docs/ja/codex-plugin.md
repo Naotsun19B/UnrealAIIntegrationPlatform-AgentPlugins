@@ -26,6 +26,8 @@ codex plugin add uaip@uaip-tools
 
 その後、UE プロジェクトのフォルダ（`.uproject` があるフォルダ）で新しい Codex のセッションを始めます。`$uaip:launch`・`$uaip:exec` などのスキルが使えるようになります。
 
+版を固定する方法と、開発中の版を試す方法は、[版を選ぶ](overview.md#版を選ぶ) にあります。
+
 ## 更新
 
 ```

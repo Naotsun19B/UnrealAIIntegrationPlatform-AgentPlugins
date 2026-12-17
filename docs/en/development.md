@@ -15,7 +15,7 @@ The Claude Code and Codex versions of `uaip` come from one source. Edit the sour
 ```
 python tools/build.py           # compose
 python tools/build.py --check   # fail if a composed file is out of date
-python -m unittest discover -s tests
+python -m pytest tests          # needs pytest
 ```
 
 The build also copies `plugins/uaip-result-view/hooks/helpers/summary.ts` to `paseo/shared/vendored/summary.ts`. Edit the former.
@@ -39,3 +39,20 @@ Keep the version in both `plugin.json` files the same.
 ## Paseo
 
 Run `npm ci`, `npm run typecheck` and `npm test` in `paseo/`.
+
+## Branches and publishing a version
+
+| Branch | Holds |
+|---|---|
+| `main` | The stable version. It is what users get when they specify nothing, so it only changes when a version is published |
+| `next` | The version in development. Commit changes here |
+
+To publish a version:
+
+1. On `next`, raise the version of each plugin you changed: `plugin.json` for Claude Code and Codex, `paseo/package.json` for Paseo. Without a new version, existing installs are not updated.
+2. Describe the change in `docs/en/changelog.md` and `docs/ja/changelog.md`.
+3. Run `python tools/build.py`, pass the tests, push `next`, and check that CI succeeded.
+4. Fast-forward `main` to `next` and push it.
+5. Tag that commit for each plugin whose version changed (`ClaudeCodePlugin-v<version>`, `CodexPlugin-v<version>`, `ResultView-v<version>`, `PaseoPlugin-v<version>`), and write the changes in a Release. No zip is built.
+
+Do not move a tag that has been published: users pin to it.

@@ -15,7 +15,7 @@
 ```
 python tools/build.py           # 合成する
 python tools/build.py --check   # 合成した結果が古ければ失敗する
-python -m unittest discover -s tests
+python -m pytest tests          # pytest が必要
 ```
 
 `plugins/uaip-result-view/hooks/helpers/summary.ts` から `paseo/shared/vendored/summary.ts` への複製も同時に行います。編集するのは前者です。
@@ -39,3 +39,20 @@ Codex 版では、`uaip-command` の JSON の引数をリクエストファイ�
 ## Paseo
 
 `paseo/` で `npm ci`・`npm run typecheck`・`npm test` を実行します。
+
+## ブランチと版の公開
+
+| ブランチ | 内容 |
+|---|---|
+| `main` | 安定版。指定なしで導入した人に届くので、版を公開するときだけ変えます |
+| `next` | 開発中の版。変更はここにコミットします |
+
+版を公開する手順:
+
+1. `next` で、変えたプラグインの版の番号を上げます。Claude Code と Codex は `plugin.json`、Paseo は `paseo/package.json` です。番号を上げないと、導入済みの人に更新が届きません。
+2. `docs/en/changelog.md` と `docs/ja/changelog.md` に変更点を書きます。
+3. `python tools/build.py` を実行し、テストを通して `next` を push し、CI の成功を確かめます。
+4. `main` を `next` まで早送り（fast-forward）して push します。
+5. 版が変わったプラグインごとに、そのコミットへタグ（`ClaudeCodePlugin-v<版>`・`CodexPlugin-v<版>`・`ResultView-v<版>`・`PaseoPlugin-v<版>`）を付け、Release に変更点を書きます。zip は作りません。
+
+公開したタグは動かしません。利用者が版の固定に使うためです。

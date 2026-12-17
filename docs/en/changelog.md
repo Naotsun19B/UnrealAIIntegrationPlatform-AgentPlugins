@@ -2,7 +2,7 @@
 
 # Changelog
 
-Each plugin has its own version number, independent of the UAIP plugin and the MCP Bridge. The zips are on the [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) page.
+Each plugin has its own version number, independent of the UAIP plugin and the MCP Bridge. Install and update directly from this repository. The zips on the [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) page are past versions, up to Claude Code Plugin 1.1.0 and Result View 0.1.1.
 
 Versions up to Claude Code Plugin 1.1.0 and Result View 0.1.1 were first published in the [UAIP documentation repository](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document) and moved here in December 2026. The files are unchanged.
 

@@ -58,33 +58,13 @@ Install from GitHub:
 /plugin install uaip-result-view@uaip-tools
 ```
 
-Then restart Claude Code. Or install from a release zip, as below, to pin a version and check its SHA-256.
+Then restart Claude Code.
 
-This Mod ships in its own zip, `UAIP-ResultView-<version>.zip`, but belongs to the same `uaip-tools`
-marketplace as the `uaip` plugin. Both zips extract into the same `UAIPClaudeCodePlugin` folder and
-carry the same marketplace file, so you can install either one or both.
+## Updating
 
-1. Download the zip together with its `.sha256` file from the
-   [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) page and check it: the SHA-256 printed by
-   `Get-FileHash UAIP-ResultView-<version>.zip -Algorithm SHA256` must match the first line of the
-   `.sha256` file.
-2. Extract it into a permanent folder only you can write to. If you already use the `uaip` plugin,
-   extract into the folder you extracted that zip to.
-3. If the `uaip-tools` marketplace is not registered yet, run
-   `/plugin marketplace add <path to the extracted UAIPClaudeCodePlugin folder>`.
-   Otherwise run `/plugin marketplace update uaip-tools`.
-4. Run `/plugin install uaip-result-view@uaip-tools`, then restart Claude Code.
-
-The marketplace lists both plugins whichever zip you extracted. Installing the one whose zip you did
-not extract fails with "Source path does not exist"; nothing else is affected.
-
-## Updating, or rolling back
-
-1. Delete the `plugins/uaip-result-view` folder inside the extracted `UAIPClaudeCodePlugin` folder.
-   Leave the rest of the folder alone: `plugins/uaip` belongs to the other zip.
-2. Extract the zip for the version you want.
-3. Run `/plugin marketplace update uaip-tools`, then `/plugin update uaip-result-view@uaip-tools`,
-   then restart Claude Code.
+Run `/plugin marketplace update uaip-tools`, then `/plugin update uaip-result-view@uaip-tools`, then
+restart Claude Code. New versions are published only through the GitHub repository. To install a past
+version from its zip, see the [UAIP Result View guide](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/blob/main/docs/en/uaip-result-view.md#installing).
 
 ## The shape of a result
 

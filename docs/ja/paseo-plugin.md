@@ -37,7 +37,7 @@ paseo plugin install git:Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins:pas
 
 `paseo` が見つからないときは、デスクトップアプリに同梱の `%LOCALAPPDATA%\Programs\Paseo\resources\bin\paseo.cmd` を使います。
 
-このプラグインの zip は Releases にはありません。
+版を固定する方法と、開発中の版を試す方法は、[版を選ぶ](overview.md#版を選ぶ) にあります。
 
 ## 更新
 

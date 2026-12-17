@@ -8,7 +8,7 @@ phrase to resolve to exactly one project: a directory with zero .uproject
 files has no project to act on, and a directory with two or more makes the
 project this tool acts on depend on directory listing order - which is not
 the project the caller thinks they named. exec.py's own resolve_project_root()
-established this rule first (Architecture Section 6.4); launch_editor.py's
+established this rule first; launch_editor.py's
 find_uproject() originally picked the first match instead, silently landing
 on an unrelated project's descriptor and engine association whenever a second
 .uproject sat alongside the first.

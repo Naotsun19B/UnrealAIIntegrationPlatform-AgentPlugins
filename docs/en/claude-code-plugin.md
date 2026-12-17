@@ -36,16 +36,17 @@ This page covers installing, verifying, and running the plugin, and how it compa
 ```
 
 Then restart Claude Code. To update, run `/plugin marketplace update uaip-tools` and
-`/plugin update uaip@uaip-tools`, then restart Claude Code. This installs the current source of the
-repository, which can be newer than the latest zip.
+`/plugin update uaip@uaip-tools`, then restart Claude Code. New versions are
+published only this way. To stay on one version or try the one in development, see [Choosing a version](../../README.md#choosing-a-version).
 
 If `uaip-tools` is already registered from an extracted zip, run
 `/plugin marketplace remove uaip-tools` first. That also uninstalls the plugins that came from it, so
 install each one you use again.
 
-### From a release zip
+### A past version, from a zip
 
-Use this to pin a version and check its SHA-256 before you install it.
+The zips on the [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) page
+are past versions, up to 1.1.0. New versions do not get a zip.
 
 1. Download the release zip together with its `.sha256` file from the
    [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) (tag `ClaudeCodePlugin-v<X.Y.Z>`, asset
@@ -64,7 +65,7 @@ Use this to pin a version and check its SHA-256 before you install it.
 
 ## Verifying the download
 
-Each release publishes a `.sha256` file next to the zip, with two lines:
+Each release with a zip has a `.sha256` file next to the zip, with two lines:
 
 ```
 <sha-256 hex, lowercase>  UAIP-ClaudeCodePlugin-<version>.zip
@@ -83,14 +84,15 @@ value recorded in the table below.
 
 ## Updating, or rolling back to an older release
 
-These steps are for an install from a release zip.
+If you installed from GitHub, update as described in [From GitHub](#from-github) above. To move from a
+zip to a new version, run `/plugin marketplace remove uaip-tools` and install from GitHub. The steps
+below replace one past zip with another.
 
 1. Delete the `plugins/uaip` folder inside the folder you extracted to. An update that only
    overwrites files in place can leave behind files an older version shipped that the new one
    removed. Leave `plugins/uaip-result-view` alone if it is there: it is the
    [Result View](uaip-result-view.md) Mod, which ships in its own zip.
-2. Extract the zip for the version you want — the newest release to update, an older release to
-   roll back.
+2. Extract the zip for the version you want.
 3. In Claude Code, run `/plugin marketplace update uaip-tools`, then `/plugin update uaip@uaip-tools`,
    then restart Claude Code. Updating the marketplace alone only re-reads the folder: the installed copy
    stays at the old version until `/plugin update` replaces it (this is also what rolls back).
@@ -223,7 +225,7 @@ editor session.
 | Transport it uses | UAIP HTTP API directly | MCP over stdio → the bridge process → UAIP HTTP API |
 | Works with clients other than Claude Code | No (Codex has [its own version](codex-plugin.md)) | Yes (Codex CLI, Claude Desktop, Cursor, Windsurf, Copilot — see [Connection Methods](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/connections.md#mcp-bridge)) |
 | Demo build support | No — HTTP API is Pro-only | Yes — MCP transport is available in the demo |
-| Distribution | This repository and its [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases), `uaip-tools` marketplace | [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases), the bridge release archive |
+| Distribution | This repository (`uaip-tools` marketplace) | [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases), the bridge release archive |
 
 ---
 
@@ -276,7 +278,7 @@ covers the editor stopping a scenario at its 1800-second limit (see
 
 Each release's SHA-256 is recorded here as a second, independent source — compare it against the
 `.sha256` file that ships with the download (see [Verifying the download](#verifying-the-download)
-above). Filled in at release time; the plugin's own version and the minimum UAIP version it
+above). Only past versions that have a zip are listed; the plugin's own version and the minimum UAIP version it
 requires are also recorded here.
 
 | Version | Requires | SHA-256 (`UAIP-ClaudeCodePlugin-<version>.zip`) |
