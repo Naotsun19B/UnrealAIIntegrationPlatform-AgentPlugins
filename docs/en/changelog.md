@@ -30,3 +30,15 @@ The Mod now also recognises a UAIP MCP Bridge registered under the server name `
 First public release, `0.1.0`. A Claude Code Mod that draws UAIP MCP tool calls in the transcript as a summary — which command ran, success or the error code and message, artifacts, scenario steps — instead of the first characters of the raw response JSON, with the main fields of `Result` behind a Details button (already open when the call failed). Only the drawing changes; the result the model reads is unchanged. For sessions that reach UAIP through the MCP Bridge; it does not need the Claude Code Plugin. Distributed as `UAIP-ResultView-<version>.zip` from the Releases page (tag `ResultView-v<X.Y.Z>`), under the same marketplace `uaip-tools` as the Claude Code Plugin (plugin name `uaip-result-view`). Versioned `0.x` because the Claude Code Mod API it uses is early access. See [Result View](uaip-result-view.md).
 
 The [Claude Code Plugin](claude-code-plugin.md)'s update steps now delete only `plugins/uaip`, so that the Mod extracted into the same folder survives an update.
+
+## Codex Plugin (`uaip`)
+
+### 1.1.0 — 2026-12-17
+
+First release for Codex: the eight `$uaip:*` skills, composed from the same source as Claude Code Plugin 1.1.0 and running the same Python scripts. The number starts at 1.1.0 to match it. Needs **UAIP 1.2.0 or later** with the HTTP API enabled, and Python 3.10 or later. See [Codex Plugin](codex-plugin.md).
+
+## Paseo Plugin (`uaip`)
+
+### 0.1.0 — 2026-12-17
+
+First release. Draws UAIP's MCP tool calls in the Paseo timeline as a summary, with thumbnails of the captured images. Only the drawing changes; the result the agent reads does not. Needs **Paseo 0.18.1 or later** and UAIP 1.2.0 or later. See [Paseo Plugin](paseo-plugin.md).

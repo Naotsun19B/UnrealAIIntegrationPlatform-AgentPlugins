@@ -30,3 +30,15 @@ Claude Code Plugin 1.1.0 と Result View 0.1.1 までの版は、[UAIP のドキ
 初の公開版 `0.1.0`。UAIP の MCP ツール呼び出しを、生の応答 JSON の先頭ではなく要約（呼んだコマンド、成否またはエラーコードとメッセージ、Artifacts、シナリオのステップ）でトランスクリプトに描く Claude Code の Mod です。`Result` の主要フィールドは Details ボタンで開きます（失敗時は最初から開いています）。変わるのは描画だけで、モデルが読む結果は変わりません。MCP Bridge 経由で UAIP を使うセッション向けで、Claude Code Plugin は不要です。Releases（タグ `ResultView-v<X.Y.Z>`）から `UAIP-ResultView-<version>.zip` として配布し、Claude Code Plugin と同じ marketplace `uaip-tools` に属します（プラグイン名 `uaip-result-view`）。使っている Claude Code の Mod API が EARLY ACCESS のため、版は `0.x` です。詳細は [Result View](uaip-result-view.md) を参照してください。
 
 [Claude Code Plugin](claude-code-plugin.md) の更新手順は、`plugins/uaip` だけを削除する形に変わりました。同じフォルダに展開した Mod が更新で消えないようにするためです。
+
+## Codex Plugin（`uaip`）
+
+### 1.1.0 — 2026-12-17
+
+Codex 向けの初の公開版です。8 つの `$uaip:*` スキルを、Claude Code Plugin 1.1.0 と同じ原本から作り、同じ Python スクリプトを実行します。版の番号はそれにそろえて 1.1.0 から始めます。HTTP API を有効にした **UAIP 1.2.0 以降**と Python 3.10 以降が必要です。詳細は [Codex Plugin](codex-plugin.md) を参照してください。
+
+## Paseo Plugin（`uaip`）
+
+### 0.1.0 — 2026-12-17
+
+初の公開版です。UAIP の MCP ツール呼び出しを、Paseo のタイムラインに要約と撮影画像のサムネイルで描きます。変わるのは描画だけで、エージェントが読む結果は変わりません。**Paseo 0.18.1 以上**と UAIP 1.2.0 以降が必要です。詳細は [Paseo Plugin](paseo-plugin.md) を参照してください。
