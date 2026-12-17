@@ -1,0 +1,19 @@
+{
+  "name": "uaip-tools",
+  "owner": {
+    "name": "Naotsun"
+  },
+  "description": "Marketplace for the Claude Code plugins of UAIP: the /uaip:* skills that drive and observe the Unreal Engine Editor via the UAIP HTTP API, and a Mod that draws UAIP MCP tool calls as readable summaries.",
+  "plugins": [
+    {
+      "name": "uaip",
+      "source": "./plugins/uaip",
+      "description": "UE Editor control and observation skills via UAIP HTTP API"
+    },
+    {
+      "name": "uaip-result-view",
+      "source": "./plugins/uaip-result-view",
+      "description": "Draws UAIP MCP tool calls in the transcript as readable summaries"
+    }
+  ]
+}

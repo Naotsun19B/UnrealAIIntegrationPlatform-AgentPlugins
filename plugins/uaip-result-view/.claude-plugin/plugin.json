@@ -1,0 +1,10 @@
+{
+  "name": "uaip-result-view",
+  "version": "0.1.1",
+  "description": "Draws UAIP MCP tool calls in the transcript as a summary of which command ran and how it ended, instead of the first characters of the raw response JSON. Shows success or the error code, artifacts and scenario steps; the main fields of Result open with a Details button (already open on failure). The result the model reads is unchanged.",
+  "author": {
+    "name": "Naotsun"
+  },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

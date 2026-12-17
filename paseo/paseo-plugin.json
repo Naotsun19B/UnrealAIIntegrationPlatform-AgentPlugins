@@ -1,0 +1,9 @@
+{
+  "id": "uaip",
+  "name": "UAIP result view",
+  "description": "For UAIP (Unreal AI Integration Platform), the Unreal Engine plugin through which AI agents operate and observe the editor. Redraws the timeline rows of UAIP tool calls (uaip_execute and the other uaip_* tools) as a one-line summary with thumbnails of the artifacts the command saved, instead of the raw input and result. The Paseo counterpart of the uaip-result-view Mod; only the drawing changes.",
+  "icon": "assets/icon.png",
+  "requirements": {
+    "paseo": ">=0.18.1"
+  }
+}
