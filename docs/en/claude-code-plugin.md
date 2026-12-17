@@ -28,8 +28,27 @@ This page covers installing, verifying, and running the plugin, and how it compa
 
 ## Installing
 
+### From GitHub
+
+```
+/plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins
+/plugin install uaip@uaip-tools
+```
+
+Then restart Claude Code. To update, run `/plugin marketplace update uaip-tools` and
+`/plugin update uaip@uaip-tools`, then restart Claude Code. This installs the current source of the
+repository, which can be newer than the latest zip.
+
+If `uaip-tools` is already registered from an extracted zip, run
+`/plugin marketplace remove uaip-tools` first. That also uninstalls the plugins that came from it, so
+install each one you use again.
+
+### From a release zip
+
+Use this to pin a version and check its SHA-256 before you install it.
+
 1. Download the release zip together with its `.sha256` file from the
-   [Releases of the UAIP documentation repository](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases) (tag `ClaudeCodePlugin-v<X.Y.Z>`, asset
+   [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) (tag `ClaudeCodePlugin-v<X.Y.Z>`, asset
    `UAIP-ClaudeCodePlugin-<X.Y.Z>.zip`), and check it — see
    [Verifying the download](#verifying-the-download) below.
 2. Extract the zip somewhere **outside** any UE project folder, outside Claude Code's working
@@ -63,6 +82,8 @@ The printed hash must match the first line of the `.sha256` file (case-insensiti
 value recorded in the table below.
 
 ## Updating, or rolling back to an older release
+
+These steps are for an install from a release zip.
 
 1. Delete the `plugins/uaip` folder inside the folder you extracted to. An update that only
    overwrites files in place can leave behind files an older version shipped that the new one
@@ -202,7 +223,7 @@ editor session.
 | Transport it uses | UAIP HTTP API directly | MCP over stdio → the bridge process → UAIP HTTP API |
 | Works with clients other than Claude Code | No (Codex has [its own version](codex-plugin.md)) | Yes (Codex CLI, Claude Desktop, Cursor, Windsurf, Copilot — see [Connection Methods](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/connections.md#mcp-bridge)) |
 | Demo build support | No — HTTP API is Pro-only | Yes — MCP transport is available in the demo |
-| Distribution | [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases), `uaip-tools` marketplace | [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases), the bridge release archive |
+| Distribution | This repository and its [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases), `uaip-tools` marketplace | [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases), the bridge release archive |
 
 ---
 

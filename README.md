@@ -11,7 +11,7 @@ Plugins for AI agent apps that work with the [Unreal AI Integration Platform (UA
 | Plugin | For | What it does | Status |
 |---|---|---|---|
 | [`uaip`](plugins/uaip/README.md) | Claude Code | `/uaip:*` skills that launch, operate, capture and test the Unreal Editor through the UAIP HTTP API | Released |
-| [`uaip` for Codex](codex/uaip/README.md) | Codex | The same skills as `$uaip:*` | Not released yet |
+| [`uaip` for Codex](codex/uaip/README.md) | Codex | The same skills as `$uaip:*` | Available from this repository |
 | [`uaip-result-view`](plugins/uaip-result-view/README.md) | Claude Code | Draws UAIP MCP tool calls in the transcript as readable summaries | Released |
 | [UAIP result view for Paseo](paseo/README.md) | [Paseo](https://paseo.sh) | Draws the same summaries in Paseo, with thumbnails of captured images | Not released yet |
 
@@ -35,9 +35,27 @@ All of them run on Windows (Win64) and need UAIP installed in your Unreal Engine
 | [Codex Plugin](docs/en/codex-plugin.md) | Installing and using `uaip` in Codex |
 | [Result View](docs/en/uaip-result-view.md) | Installing and using `uaip-result-view` |
 | [Paseo Plugin](docs/en/paseo-plugin.md) | Installing and using the Paseo plugin |
+| [Changelog](docs/en/changelog.md) | What changed in each version |
 | [Development](docs/en/development.md) | Changing the plugins in this repository |
 
-The released zips are on the [Releases page of the UAIP documentation repository](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases). The source in this repository can be newer than those zips.
+## Install from this repository
+
+Claude Code:
+
+```
+/plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins
+/plugin install uaip@uaip-tools
+/plugin install uaip-result-view@uaip-tools
+```
+
+Codex:
+
+```
+codex plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins
+codex plugin add uaip@uaip-tools
+```
+
+Zips with checksums for each version of the Claude Code plugins are on the [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) page. The source in this repository can be newer than those zips.
 
 ## License
 

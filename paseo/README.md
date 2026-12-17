@@ -34,8 +34,8 @@ The full guide, with the list of verified environments, is the
 
 ## Installing
 
-1. Download `UAIP-Paseo-<version>.zip` and its `.sha256` file from the GitHub Releases page of the
-   documentation repository, and check the SHA-256 (`Get-FileHash <zip> -Algorithm SHA256` must match
+1. Download `UAIP-Paseo-<version>.zip` and its `.sha256` file from the GitHub Releases page of this
+   repository, and check the SHA-256 (`Get-FileHash <zip> -Algorithm SHA256` must match
    the first line of the `.sha256` file).
 2. Extract it into a permanent folder only you can write to. The zip's top-level folder is
    `UAIPPaseoPlugin/`.

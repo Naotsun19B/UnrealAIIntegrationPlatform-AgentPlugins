@@ -51,11 +51,21 @@ UAIP ▸ Execute  UAIP.Editor.Observation.CaptureActiveWindowImage
 
 ## Installing
 
+Install from GitHub:
+
+```
+/plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins
+/plugin install uaip-result-view@uaip-tools
+```
+
+Then restart Claude Code. Or install from a release zip, as below, to pin a version and check its SHA-256.
+
 This Mod ships in its own zip, `UAIP-ResultView-<version>.zip`, but belongs to the same `uaip-tools`
 marketplace as the `uaip` plugin. Both zips extract into the same `UAIPClaudeCodePlugin` folder and
 carry the same marketplace file, so you can install either one or both.
 
-1. Download the zip together with its `.sha256` file and check it: the SHA-256 printed by
+1. Download the zip together with its `.sha256` file from the
+   [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) page and check it: the SHA-256 printed by
    `Get-FileHash UAIP-ResultView-<version>.zip -Algorithm SHA256` must match the first line of the
    `.sha256` file.
 2. Extract it into a permanent folder only you can write to. If you already use the `uaip` plugin,

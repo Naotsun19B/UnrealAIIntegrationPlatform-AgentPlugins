@@ -25,7 +25,17 @@ by the model.
 
 ## Installing
 
-1. Download the release zip together with its `.sha256` file, and check it (see "Verifying the
+Install from GitHub:
+
+```
+/plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins
+/plugin install uaip@uaip-tools
+```
+
+Then restart Claude Code. Or install from a release zip, as below, to pin a version and check its SHA-256.
+
+1. Download the release zip together with its `.sha256` file from the
+   [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) page, and check it (see "Verifying the
    download" below).
 2. Extract the zip somewhere **outside** any UE project folder, outside Claude Code's working
    directory, and outside anything listed in your `additionalDirectories` setting — a permanent

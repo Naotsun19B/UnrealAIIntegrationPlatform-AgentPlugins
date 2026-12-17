@@ -54,11 +54,29 @@ VS Code 拡張とデスクトップアプリでは、要約を呼び出しの行
 
 ## インストール
 
+### GitHub から
+
+```
+/plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins
+/plugin install uaip-result-view@uaip-tools
+```
+
+実行後に Claude Code を再起動します。更新するときは `/plugin marketplace update uaip-tools` と
+`/plugin update uaip-result-view@uaip-tools` を実行し、Claude Code を再起動します。リポジトリの現在のソースが入るので、
+最新の zip より新しいことがあります。
+
+展開した zip から `uaip-tools` を登録済みの場合は、先に `/plugin marketplace remove uaip-tools` を実行して
+ください。そこから入れたプラグインも一緒に削除されるので、使うものを入れ直します。
+
+### リリースの zip から
+
+版を固定し、入れる前に SHA-256 を確かめたい場合はこちらを使います。
+
 この Mod は独自の zip で配布しますが、[Claude Code Plugin](claude-code-plugin.md) と同じ `uaip-tools`
 marketplace に属します。2 つの zip は同じ `UAIPClaudeCodePlugin` フォルダに展開され、同じ marketplace の
 ファイルを持つので、どちらか一方だけでも両方でもインストールできます。
 
-1. UAIP のドキュメントのリポジトリの [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases)（タグ `ResultView-v<X.Y.Z>`）から
+1. [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases)（タグ `ResultView-v<X.Y.Z>`）から
    `UAIP-ResultView-<X.Y.Z>.zip` と `.sha256` ファイルをダウンロードし、検証します（下記
    [ダウンロードの検証](#ダウンロードの検証) 参照）
 2. 自分だけが書き込める恒久的なフォルダに展開します。UE プロジェクトのフォルダや Claude Code の作業
@@ -93,6 +111,8 @@ Get-FileHash UAIP-ResultView-<version>.zip -Algorithm SHA256
 ---
 
 ## アップデート・ロールバック
+
+リリースの zip から入れた場合の手順です。
 
 1. 展開した `UAIPClaudeCodePlugin` フォルダの中の `plugins/uaip-result-view` フォルダを削除します。
    他は消さないでください。`plugins/uaip` は Claude Code Plugin のものです

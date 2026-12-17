@@ -25,9 +25,9 @@ Claude Code 向けの Mod [Result View](uaip-result-view.md) の Paseo 版で、
 
 ## インストール
 
-このプラグインは独自の zip で配布します。パッケージの取得などの追加作業は要りません。
+このプラグインは独自の zip で配布します。パッケージの取得などの追加作業は要りません。まだ公開した版はなく、以下は zip を Releases に載せた後の手順です。
 
-1. UAIP のドキュメントのリポジトリの [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases)（タグ `Paseo-v<X.Y.Z>`）から `UAIP-Paseo-<X.Y.Z>.zip` と `.sha256` ファイルをダウンロードし、チェックサムを検証します
+1. [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases)（タグ `Paseo-v<X.Y.Z>`）から `UAIP-Paseo-<X.Y.Z>.zip` と `.sha256` ファイルをダウンロードし、チェックサムを検証します
 2. 自分だけが書き込める恒久的なフォルダに展開します。UE プロジェクトのフォルダや、エージェントの作業フォルダの外にしてください。展開後にそのフォルダを消さないでください。zip の中身は `UAIPPaseoPlugin` フォルダ 1 つです
 3. その `UAIPPaseoPlugin` フォルダ（`paseo-plugin.json` が入っているフォルダ。展開先のフォルダではありません）を、id `uaip` の Paseo プラグインとして導入します
 

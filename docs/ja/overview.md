@@ -11,7 +11,7 @@ Unreal Engine 用プラグイン [Unreal AI Integration Platform（UAIP）](http
 | プラグイン | 対象 | できること | 状態 |
 |---|---|---|---|
 | [`uaip`](../../plugins/uaip/README.md) | Claude Code | UAIP の HTTP API を通して Unreal Editor の起動・操作・キャプチャ・テストを行う `/uaip:*` スキル | 公開済み |
-| [Codex 版の `uaip`](../../codex/uaip/README.md) | Codex | 同じスキルを `$uaip:*` として使える | 未公開 |
+| [Codex 版の `uaip`](../../codex/uaip/README.md) | Codex | 同じスキルを `$uaip:*` として使える | このリポジトリから導入可 |
 | [`uaip-result-view`](../../plugins/uaip-result-view/README.md) | Claude Code | UAIP の MCP ツールの呼び出しを、会話の中で読みやすい要約として表示 | 公開済み |
 | [UAIP result view for Paseo](../../paseo/README.md) | [Paseo](https://paseo.sh) | 同じ要約を Paseo に表示。キャプチャした画像のサムネイル付き | 未公開 |
 
@@ -35,9 +35,27 @@ Unreal Engine 用プラグイン [Unreal AI Integration Platform（UAIP）](http
 | [Codex Plugin](codex-plugin.md) | Codex 用の `uaip` のインストール・使い方 |
 | [Result View](uaip-result-view.md) | `uaip-result-view` のインストール・使い方 |
 | [Paseo Plugin](paseo-plugin.md) | Paseo のプラグインのインストール・使い方 |
+| [変更履歴](changelog.md) | 版ごとの変更点 |
 | [開発](development.md) | このリポジトリのプラグインを変更する方法 |
 
-公開済みの zip は [UAIP のドキュメントのリポジトリの Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases) にあります。このリポジトリのソースは、公開済みの zip より新しいことがあります。
+## このリポジトリからのインストール
+
+Claude Code:
+
+```
+/plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins
+/plugin install uaip@uaip-tools
+/plugin install uaip-result-view@uaip-tools
+```
+
+Codex:
+
+```
+codex plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins
+codex plugin add uaip@uaip-tools
+```
+
+Claude Code 用プラグインの版ごとの zip とチェックサムは [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) にあります。このリポジトリのソースは、公開済みの zip より新しいことがあります。
 
 ## ライセンス
 

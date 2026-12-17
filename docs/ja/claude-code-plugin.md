@@ -28,7 +28,25 @@ Claude Code から UAIP の HTTP API に**直接**アクセスし、UE Editor �
 
 ## インストール
 
-1. リリース zip と、同梱の `.sha256` ファイルを、UAIP のドキュメントのリポジトリの [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases)
+### GitHub から
+
+```
+/plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins
+/plugin install uaip@uaip-tools
+```
+
+実行後に Claude Code を再起動します。更新するときは `/plugin marketplace update uaip-tools` と
+`/plugin update uaip@uaip-tools` を実行し、Claude Code を再起動します。リポジトリの現在のソースが入るので、
+最新の zip より新しいことがあります。
+
+展開した zip から `uaip-tools` を登録済みの場合は、先に `/plugin marketplace remove uaip-tools` を実行して
+ください。そこから入れたプラグインも一緒に削除されるので、使うものを入れ直します。
+
+### リリースの zip から
+
+版を固定し、入れる前に SHA-256 を確かめたい場合はこちらを使います。
+
+1. リリース zip と、同梱の `.sha256` ファイルを、[Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases)
    （タグ `ClaudeCodePlugin-v<X.Y.Z>`、アセット `UAIP-ClaudeCodePlugin-<X.Y.Z>.zip`）からダウンロードし、
    検証します — 下記 [ダウンロードの検証](#ダウンロードの検証) を参照。
 2. zip を、UE プロジェクトフォルダの**外**、Claude Code の作業ディレクトリの**外**、`additionalDirectories`
@@ -61,6 +79,8 @@ Get-FileHash UAIP-ClaudeCodePlugin-<version>.zip -Algorithm SHA256
 両方と一致する必要があります。
 
 ## アップデート・古いリリースへのロールバック
+
+リリースの zip から入れた場合の手順です。
 
 1. 展開先フォルダの中の `plugins/uaip` フォルダを削除してください。上書きだけのアップデートでは、新しい
    バージョンで削除されたはずの古いファイルが残ってしまうことがあります。`plugins/uaip-result-view` が
@@ -188,9 +208,9 @@ python "<展開先フォルダ>/plugins/uaip/scripts/exec.py" "UAIP.Editor.Execu
 |---|---|---|
 | セットアップ | `/plugin marketplace add` + `/plugin install` | 展開・インストーラ実行・MCP 設定ファイルの編集 |
 | 使用するトランスポート | UAIP の HTTP API へ直接 | MCP over stdio → Bridge プロセス → UAIP の HTTP API |
-| Claude Code 以外のクライアントに対応 | しない | する（Codex CLI・Claude Desktop・Cursor・Windsurf・Copilot — [接続方法](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/ja/connections.md#mcp-bridge) 参照） |
+| Claude Code 以外のクライアントに対応 | しない（Codex には[専用の版](codex-plugin.md)があります） | する（Codex CLI・Claude Desktop・Cursor・Windsurf・Copilot — [接続方法](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/ja/connections.md#mcp-bridge) 参照） |
 | デモ版での利用 | 不可 — HTTP API は製品版限定 | 可 — MCP トランスポートはデモ版でも利用可能 |
-| 配布 | [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases)、`uaip-tools` マーケットプレイス | [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases)、Bridge のリリースアーカイブ |
+| 配布 | このリポジトリと [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases)、`uaip-tools` マーケットプレイス | [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases)、Bridge のリリースアーカイブ |
 
 ---
 

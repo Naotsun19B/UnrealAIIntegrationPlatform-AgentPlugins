@@ -21,9 +21,9 @@ Verified environments: the Paseo desktop app and Android. iOS has not been verif
 
 ## Install
 
-The plugin ships as its own zip, with no packages to fetch.
+The plugin ships as its own zip, with no packages to fetch. No version has been released yet; the steps below apply once the zip is on the Releases page.
 
-1. Download `UAIP-Paseo-<X.Y.Z>.zip` and the `.sha256` file from the [Releases of the UAIP documentation repository](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases) (tag `Paseo-v<X.Y.Z>`) and verify the checksum.
+1. Download `UAIP-Paseo-<X.Y.Z>.zip` and the `.sha256` file from the [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) (tag `Paseo-v<X.Y.Z>`) and verify the checksum.
 2. Extract it to a permanent folder that only you can write to, outside the UE project folder and outside any agent's working folder. Do not delete the folder afterwards. The zip holds one top-level folder, `UAIPPaseoPlugin`.
 3. Install that `UAIPPaseoPlugin` folder (the one holding `paseo-plugin.json`, not the folder you extracted into) as a Paseo plugin with the id `uaip`:
 

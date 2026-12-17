@@ -55,13 +55,32 @@ terminal, the call row is one line and the summary is drawn in the result row be
 
 ## Installing
 
+### From GitHub
+
+```
+/plugin marketplace add Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins
+/plugin install uaip-result-view@uaip-tools
+```
+
+Then restart Claude Code. To update, run `/plugin marketplace update uaip-tools` and
+`/plugin update uaip-result-view@uaip-tools`, then restart Claude Code. This installs the current source of the
+repository, which can be newer than the latest zip.
+
+If `uaip-tools` is already registered from an extracted zip, run
+`/plugin marketplace remove uaip-tools` first. That also uninstalls the plugins that came from it, so
+install each one you use again.
+
+### From a release zip
+
+Use this to pin a version and check its SHA-256 before you install it.
+
 The Mod ships in its own zip but belongs to the same `uaip-tools` marketplace as the
 [Claude Code Plugin](claude-code-plugin.md). Both zips extract into the same
 `UAIPClaudeCodePlugin` folder and carry the same marketplace file, so you can install either one
 or both.
 
 1. Download `UAIP-ResultView-<X.Y.Z>.zip` together with its `.sha256` file from the
-   [Releases of the UAIP documentation repository](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases) (tag `ResultView-v<X.Y.Z>`), and check it — see
+   [Releases](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/releases) (tag `ResultView-v<X.Y.Z>`), and check it — see
    [Verifying the download](#verifying-the-download) below.
 2. Extract it into a permanent folder only you can write to, outside any UE project folder and
    outside Claude Code's working directory. If you already use the Claude Code Plugin, extract it
@@ -71,7 +90,7 @@ or both.
    Otherwise run `/plugin marketplace update uaip-tools`.
 4. Run `/plugin install uaip-result-view@uaip-tools`, then restart Claude Code.
 
-The marketplace lists both plugins whichever zip you extracted. Installing the one whose zip you
+The marketplace file in each zip lists both plugins, whichever zip you extracted. Installing the one whose zip you
 did not extract fails with "Source path does not exist"; nothing else is affected.
 
 ---
@@ -95,6 +114,8 @@ Get-FileHash UAIP-ResultView-<version>.zip -Algorithm SHA256
 ---
 
 ## Updating, or rolling back
+
+These steps are for an install from a release zip.
 
 1. Delete the `plugins/uaip-result-view` folder inside the extracted `UAIPClaudeCodePlugin`
    folder. Leave the rest of the folder alone: `plugins/uaip` belongs to the Claude Code Plugin.
