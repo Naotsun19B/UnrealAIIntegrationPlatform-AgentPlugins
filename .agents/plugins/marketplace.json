@@ -1,0 +1,20 @@
+{
+  "name": "uaip-tools",
+  "interface": {
+    "displayName": "UAIP Agent Plugins"
+  },
+  "plugins": [
+    {
+      "name": "uaip",
+      "source": {
+        "source": "local",
+        "path": "./codex/uaip"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

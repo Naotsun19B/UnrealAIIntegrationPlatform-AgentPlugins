@@ -1,0 +1,17 @@
+{
+  "name": "uaip",
+  "version": "1.1.0",
+  "description": "UE Editor control and observation skills via UAIP HTTP API",
+  "author": {
+    "name": "Naotsun",
+    "url": "https://twitter.com/Naotsun_UE"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "UAIP",
+    "shortDescription": "Operate, capture and test the Unreal Editor",
+    "developerName": "Naotsun",
+    "category": "Developer Tools"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "uaip",
+  "description": "UE Editor control and observation skills via UAIP HTTP API",
+  "version": "1.1.0",
+  "author": {
+    "name": "Naotsun",
+    "url": "https://twitter.com/Naotsun_UE"
+  },
+  "license": "MIT",
+  "uaipMinVersion": "1.2.0"
+}

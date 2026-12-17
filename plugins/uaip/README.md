@@ -47,7 +47,8 @@ Each release publishes a `.sha256` file next to the zip, with two lines:
 commit <the commit the release was built from>
 ```
 
-The same SHA-256 is also recorded on this plugin's public documentation site, as a second,
+The same SHA-256 is also recorded in the
+[Claude Code Plugin guide](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/blob/main/docs/en/claude-code-plugin.md#release-checksums), as a second,
 independent source. Compare both before trusting the zip:
 
 ```powershell
@@ -55,7 +56,7 @@ Get-FileHash UAIP-ClaudeCodePlugin-<version>.zip -Algorithm SHA256
 ```
 
 The printed hash must match the first line of the `.sha256` file (case-insensitively) and the
-value published on the documentation site.
+value in that guide.
 
 ## Updating, or rolling back to an older release
 
