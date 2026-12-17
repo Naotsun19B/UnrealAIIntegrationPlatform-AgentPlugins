@@ -10,8 +10,8 @@ saved as thumbnails you can tap to enlarge.
 It is the Paseo counterpart of the `uaip-result-view` Claude Code Mod (`plugins/uaip-result-view`).
 Paseo does not run Mods, so the two are separate and do not need each other.
 
-The full guide, with screenshots and the list of verified environments, is in the public
-documentation: [Paseo plugin](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/next/docs/en/paseo-plugin.md).
+The full guide, with the list of verified environments, is the
+[Paseo plugin](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-AgentPlugins/blob/main/docs/en/paseo-plugin.md) page.
 
 ## What it shows
 
@@ -92,7 +92,7 @@ searched, and only files named the way UAIP names them.
 | `index.client.tsx` / `client/` | Timeline row conversion and drawing (runs in the app) |
 | `index.server.ts` / `server/` | The RPC that lists a session's artifacts and returns downscaled PNGs (runs in the daemon) |
 | `shared/` | The RPC contract and the status messages |
-| `shared/vendored/summary.ts` | A byte-for-byte copy of the Mod's `hooks/helpers/summary.ts`, the source of truth for how a result is summarized. Edit the Mod's file and copy it over. It lives under `shared/` because both the client and the RPC contract use it, and Paseo refuses to build a plugin whose shared code imports from `client/` |
+| `shared/vendored/summary.ts` | A byte-for-byte copy of the Mod's `hooks/helpers/summary.ts`, the source of truth for how a result is summarized. Edit the Mod's file and run `python tools/build.py` in the repository root. It lives under `shared/` because both the client and the RPC contract use it, and Paseo refuses to build a plugin whose shared code imports from `client/` |
 | `tests/` | vitest tests (not shipped) |
 
 ## For developers

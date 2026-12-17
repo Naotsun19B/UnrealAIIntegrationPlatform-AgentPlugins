@@ -11,6 +11,7 @@ Plugins for AI agent apps that work with the [Unreal AI Integration Platform (UA
 | Plugin | For | What it does | Status |
 |---|---|---|---|
 | [`uaip`](plugins/uaip/README.md) | Claude Code | `/uaip:*` skills that launch, operate, capture and test the Unreal Editor through the UAIP HTTP API | Released |
+| [`uaip` for Codex](codex/uaip/README.md) | Codex | The same skills as `$uaip:*` | Not released yet |
 | [`uaip-result-view`](plugins/uaip-result-view/README.md) | Claude Code | Draws UAIP MCP tool calls in the transcript as readable summaries | Released |
 | [UAIP result view for Paseo](paseo/README.md) | [Paseo](https://paseo.sh) | Draws the same summaries in Paseo, with thumbnails of captured images | Not released yet |
 
@@ -22,31 +23,21 @@ All of them run on Windows (Win64) and need UAIP installed in your Unreal Engine
 
 | Plugin | Needs |
 |---|---|
-| `uaip` | UAIP 1.2.0 or later with its HTTP API enabled (the demo build does not have it), and Python 3.10 or later |
+| `uaip`, for either app | UAIP 1.2.0 or later with its HTTP API enabled (the demo build does not have it), and Python 3.10 or later |
 | `uaip-result-view` | A Claude Code version that supports Mods, and a UAIP MCP bridge registered as `uaip`, or under a name that starts with `uaip-` or `uaip_` |
 | UAIP result view for Paseo | Paseo 0.18.1 or later, UAIP 1.2.0 or later, and a UAIP MCP bridge registered under the same names as above |
 
-## Install
+## Guides
 
-The released zips are on the [Releases page of the plugin documentation](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases). Each guide covers verifying, installing and updating:
-
-- [Claude Code Plugin](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/claude-code-plugin.md)
-- [UAIP result view](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/blob/master/docs/en/uaip-result-view.md)
-
-The source in this repository can be newer than the released zips.
-
-## Repository layout
-
-| Path | Contents |
+| Guide | Covers |
 |---|---|
-| `.claude-plugin/marketplace.json` | The `uaip-tools` marketplace, which lists the two Claude Code plugins |
-| `plugins/uaip/` | The `/uaip:*` skills and their Python scripts |
-| `plugins/uaip-result-view/` | The Claude Code Mod |
-| `paseo/` | The Paseo plugin |
+| [Claude Code Plugin](docs/en/claude-code-plugin.md) | Verifying, installing and using `uaip` in Claude Code |
+| [Codex Plugin](docs/en/codex-plugin.md) | Installing and using `uaip` in Codex |
+| [Result View](docs/en/uaip-result-view.md) | Installing and using `uaip-result-view` |
+| [Paseo Plugin](docs/en/paseo-plugin.md) | Installing and using the Paseo plugin |
+| [Development](docs/en/development.md) | Changing the plugins in this repository |
 
-`paseo/shared/vendored/summary.ts` is a byte-for-byte copy of `plugins/uaip-result-view/hooks/helpers/summary.ts`. Edit the latter and copy it over. The Paseo tests fail if the two differ.
-
-To check the Paseo plugin, run `npm ci`, `npm run typecheck` and `npm test` in `paseo/`.
+The released zips are on the [Releases page of the UAIP documentation repository](https://github.com/Naotsun19B/UnrealAIIntegrationPlatform-Document/releases). The source in this repository can be newer than those zips.
 
 ## License
 
